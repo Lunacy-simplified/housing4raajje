@@ -9,14 +9,14 @@
 
 @section('content')
     <div>
-        <h1 class="t">Please verify your email to continue</h1>
-        <p class="sub">We've sent a verification link to your email address. Open the email and click the link to verify your account.</p>
+        <h1 class="page-title">Please verify your email to continue</h1>
+        <p class="page-subtitle">We've sent a verification link to your email address. Open the email and click the link to verify your account.</p>
     </div>
 
     @include('partials.status')
 
     @if ($errors->any())
-        <div class="al al-err" role="alert">
+        <div class="alert alert-danger" role="alert">
             <span>
                 @foreach ($errors->all() as $error)
                     {{ $error }}<br>
@@ -27,8 +27,10 @@
 
     <form method="POST" action="{{ route('verification.send') }}">
         @csrf
-        <button type="submit" class="btn btn-p">Resend verification email</button>
+        <button type="submit" class="btn btn-primary btn-block">Resend verification email</button>
     </form>
 
-    @include('partials.logout')
+    <div class="mt">
+        @include('partials.logout')
+    </div>
 @endsection

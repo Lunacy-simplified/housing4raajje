@@ -12,127 +12,84 @@
 @section('title', 'Edit ' . $user->name)
 
 @section('content')
-    <div class="ph">
+    <div class="page-header">
         <div>
-            <span class="crumb"><a href="{{ route('admin.staff.index') }}">Staff</a> / Edit</span>
-            <h1 class="t">{{ $user->name }}</h1>
-            <p class="sub"><span class="mono">{{ $user->staffProfile->staff_code }}</span> · {{ $user->role->name }} · {{ $user->staffProfile->branch?->name ?? 'No branch' }}</p>
+            <a class="page-back" href="{{ route('admin.staff.index') }}">Staff / Edit</a>
+            <h1 class="page-title">{{ $user->name }}</h1>
+            <p class="page-subtitle"><span class="text-mono">{{ $user->staffProfile->staff_code }}</span> · {{ $user->role->name }} · {{ $user->staffProfile->branch?->name ?? 'No branch' }}</p>
         </div>
-        <div class="acts">
+        <div class="page-actions">
             @if ($user->is_active)
-                <span class="b b-ok">Active</span>
+                <span class="badge badge-success">Active</span>
             @else
-                <span class="b b-off">Inactive</span>
+                <span class="badge badge-neutral">Inactive</span>
             @endif
             @unless ($user->hasVerifiedEmail())
-                <span class="b b-warn">Invite pending</span>
+                <span class="badge badge-warning">Invite pending</span>
             @endunless
         </div>
     </div>
 
     @if ($errors->any())
-        <div class="al al-err" role="alert"><span>Please fix the {{ Str::plural('error', $errors->count()) }} below.</span></div>
+        <div class="alert alert-danger" role="alert"><span>Please fix the {{ Str::plural('error', $errors->count()) }} below.</span></div>
     @endif
 
-    <div class="split">
+    <div class="layout-split">
         {{-- a) Details --}}
-        <form action="{{ route('admin.staff.update', $user) }}" method="POST" class="card wide">
+        <form action="{{ route('admin.staff.update', $user) }}" method="POST" class="card">
             @csrf
             @method('PUT')
 
-            <h2 class="h">Details</h2>
+            <div class="card-header">
+                <h2 class="card-title">Details</h2>
+            </div>
 
-            <div class="fgrid">
-                <div class="fld">
-                    <label for="name">Full name</label>
-                    <input id="name" type="text" name="name" value="{{ old('name', $user->name) }}" required
-                        class="in @error('name') bad @enderror" @error('name') aria-invalid="true" aria-describedby="name-error" @enderror>
-                    @error('name')
-                        <span id="name-error" class="err">{{ $message }}</span>
-                    @enderror
-                </div>
+            <div class="card-body">
+                <div class="form-grid">
+                    <x-field name="name" label="Full name" :value="old('name', $user->name)" required />
+                    <x-field name="email" label="Work email" type="email" :value="old('email', $user->email)" required
+                        hint="Changing it resets their email verification." />
 
-                <div class="fld">
-                    <label for="email">Work email</label>
-                    <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" required
-                        class="in @error('email') bad @enderror" aria-describedby="email-hint @error('email') email-error @enderror" @error('email') aria-invalid="true" @enderror>
-                    <span id="email-hint" class="hint">Changing it resets their email verification.</span>
-                    @error('email')
-                        <span id="email-error" class="err">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="fld">
-                    <label for="phone">Mobile number</label>
-                    <div class="pre">
-                        <span>+960</span>
-                        <input id="phone" type="text" name="phone" value="{{ old('phone', $user->phone) }}" required inputmode="numeric"
-                            class="in @error('phone') bad @enderror" aria-describedby="phone-hint @error('phone') phone-error @enderror" @error('phone') aria-invalid="true" @enderror>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Mobile number</label>
+                        <div class="input-group">
+                            <span class="input-group-prefix">+960</span>
+                            <input id="phone" type="text" name="phone" value="{{ old('phone', $user->phone) }}" required inputmode="numeric"
+                                class="form-control @error('phone') is-invalid @enderror" aria-describedby="phone-hint @error('phone') phone-error @enderror" @error('phone') aria-invalid="true" @enderror>
+                        </div>
+                        <span id="phone-hint" class="form-hint">Changing it resets their phone verification.</span>
+                        @error('phone')
+                            <span id="phone-error" class="form-error">{{ $message }}</span>
+                        @enderror
                     </div>
-                    <span id="phone-hint" class="hint">Changing it resets their phone verification.</span>
-                    @error('phone')
-                        <span id="phone-error" class="err">{{ $message }}</span>
-                    @enderror
-                </div>
 
-                <div class="fld">
-                    <label for="role">Role</label>
-                    <select id="role" name="role" required class="in @error('role') bad @enderror" @error('role') aria-invalid="true" aria-describedby="role-error" @enderror>
-                        @foreach ($roles as $role)
-                            <option value="{{ $role->code }}" @selected(old('role', $user->role->code) === $role->code)>{{ $role->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('role')
-                        <span id="role-error" class="err">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="fld">
-                    <label for="branch_id">Branch</label>
-                    <select id="branch_id" name="branch_id" class="in @error('branch_id') bad @enderror" @error('branch_id') aria-invalid="true" aria-describedby="branch-error" @enderror>
-                        <option value="">No branch</option>
-                        @foreach ($branches as $branch)
-                            <option value="{{ $branch->id }}" @selected((string) old('branch_id', $user->staffProfile->branch_id) === (string) $branch->id)>{{ $branch->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('branch_id')
-                        <span id="branch-error" class="err">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="fld">
-                    <label for="job_title">Job title (optional)</label>
-                    <input id="job_title" type="text" name="job_title" value="{{ old('job_title', $user->staffProfile->job_title) }}" maxlength="80"
-                        class="in @error('job_title') bad @enderror" @error('job_title') aria-invalid="true" aria-describedby="job-error" @enderror>
-                    @error('job_title')
-                        <span id="job-error" class="err">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="fld">
-                    <label for="hired_on">Hire date (optional)</label>
-                    <input id="hired_on" type="date" name="hired_on" value="{{ old('hired_on', optional($user->staffProfile->hired_on)->format('Y-m-d')) }}"
-                        class="in @error('hired_on') bad @enderror" @error('hired_on') aria-invalid="true" aria-describedby="hired-error" @enderror>
-                    @error('hired_on')
-                        <span id="hired-error" class="err">{{ $message }}</span>
-                    @enderror
+                    <x-select name="role" label="Role" :options="$roles->pluck('name', 'code')" :value="old('role', $user->role->code)" required />
+                    <x-select name="branch_id" label="Branch" :options="$branches->pluck('name', 'id')" :value="old('branch_id', $user->staffProfile->branch_id)" placeholder="No branch" />
+                    <x-field name="job_title" label="Job title (optional)" :value="old('job_title', $user->staffProfile->job_title)" maxlength="80" />
+                    <x-field name="hired_on" label="Hire date (optional)" type="date" :value="old('hired_on', optional($user->staffProfile->hired_on)->format('Y-m-d'))" />
                 </div>
             </div>
 
-            <div class="acts form-end">
-                <button type="submit" class="btn btn-p">Save changes</button>
-                <a href="{{ route('admin.staff.index') }}" class="btn btn-n">Back to staff list</a>
+            <div class="form-footer">
+                <button type="submit" class="btn btn-primary">Save changes</button>
+                <a href="{{ route('admin.staff.index') }}" class="btn">Back to staff list</a>
             </div>
         </form>
 
-        <div class="stack narrow">
+        <div class="stack">
             {{-- c) Resend invite: only while the invite is pending --}}
             @if (!$user->hasVerifiedEmail())
                 <form method="POST" action="{{ route('admin.staff.invite', $user) }}" class="card">
                     @csrf
-                    <h2 class="h">Invitation pending</h2>
-                    <p class="hint">This staff member hasn't set up their account yet. Invite links last 24 hours.</p>
-                    <button type="submit" class="btn btn-s">Resend invite</button>
+                    <div class="card-header">
+                        <h2 class="card-title">Invitation pending</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="form-hint">This staff member hasn't set up their account yet. Invite links last 24 hours.</p>
+                    </div>
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-sm">Resend invite</button>
+                    </div>
                 </form>
             @endif
 
@@ -143,22 +100,28 @@
 
                 <input type="hidden" name="is_active" value="{{ $user->is_active ? '0' : '1' }}">
 
-                <h2 class="h">Account status</h2>
-                <p class="hint">
-                    Current status: <b>{{ $user->is_active ? 'Active' : 'Inactive' }}</b>.
-                    @if ($user->is_active)
-                        Deactivating signs them out on their next click and blocks sign-in.
-                    @endif
-                </p>
-                @error('is_active')
-                    <span class="err" role="alert">{{ $message }}</span>
-                @enderror
-                <button type="submit" @class(['btn', 'btn-d' => $user->is_active, 'btn-s' => !$user->is_active])>
-                    {{ $user->is_active ? 'Deactivate account' : 'Activate account' }}
-                </button>
+                <div class="card-header">
+                    <h2 class="card-title">Account status</h2>
+                </div>
+                <div class="card-body">
+                    <p class="form-hint">
+                        Current status: <b>{{ $user->is_active ? 'Active' : 'Inactive' }}</b>.
+                        @if ($user->is_active)
+                            Deactivating signs them out on their next click and blocks sign-in.
+                        @endif
+                    </p>
+                    @error('is_active')
+                        <span class="form-error" role="alert">{{ $message }}</span>
+                    @enderror
+                </div>
+                <div class="form-footer">
+                    <button type="submit" @class(['btn', 'btn-danger' => $user->is_active, 'btn-sm' => !$user->is_active])>
+                        {{ $user->is_active ? 'Deactivate account' : 'Activate account' }}
+                    </button>
+                </div>
             </form>
 
-            <p class="hint">Passwords aren't changed here. Staff use "Forgot password?" on the sign-in page.</p>
+            <p class="form-hint">Passwords aren't changed here. Staff use "Forgot password?" on the sign-in page.</p>
         </div>
     </div>
 @endsection

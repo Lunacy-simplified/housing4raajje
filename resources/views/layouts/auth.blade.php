@@ -1,6 +1,6 @@
 {{--
     Layout for account pages: sign in, register, MFA, forgot/reset password, staff invite, email and phone verification.
-    A bordered box in the middle of the white page, with the full logo on top.
+    A Slate card in the middle of the page, with the full logo on top.
 
     How to use it in a page:
         @extends('layouts.auth')
@@ -17,8 +17,8 @@
 </head>
 
 <body>
-    <div class="auth">
-        <main class="auth-box">
+    <div class="auth-page">
+        <main class="auth-card">
             <div class="auth-logo">@include('partials.logo')</div>
 
             @yield('content')

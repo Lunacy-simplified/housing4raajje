@@ -8,38 +8,40 @@
 @section('title', 'Sign in')
 
 @section('content')
-    <h1 class="t">Sign in</h1>
+    <h1 class="page-title">Sign in</h1>
 
     @include('partials.status')
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login') }}" class="mt">
         @csrf
 
-        <div class="fld">
-            <label for="email">Email</label>
+        <div class="form-group">
+            <label class="form-label" for="email">Email</label>
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email"
-                class="in @error('email') bad @enderror" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                class="form-control @error('email') is-invalid @enderror" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
             @error('email')
-                <span id="email-error" class="err" role="alert">{{ $message }}</span>
+                <span id="email-error" class="form-error" role="alert">{{ $message }}</span>
             @enderror
         </div>
 
-        <div class="fld">
-            <div class="row">
+        <div class="form-group">
+            <div class="form-label">
                 <label for="password">Password</label>
-                <a href="{{ route('password.request') }}">Forgot password?</a>
+                <a class="text-link text-link-sm" href="{{ route('password.request') }}">Forgot password?</a>
             </div>
             <input id="password" type="password" name="password" required autocomplete="current-password"
-                class="in @error('password') bad @enderror" @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+                class="form-control @error('password') is-invalid @enderror" @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
             @error('password')
-                <span id="password-error" class="err" role="alert">{{ $message }}</span>
+                <span id="password-error" class="form-error" role="alert">{{ $message }}</span>
             @enderror
         </div>
 
-        <label class="chk switch">Remember me <input type="checkbox" name="remember"></label>
+        <label class="form-check">
+            <input type="checkbox" name="remember"> Remember me
+        </label>
 
-        <button type="submit" class="btn btn-p">Sign in</button>
+        <button type="submit" class="btn btn-primary btn-block mt">Sign in</button>
     </form>
 
-    <p class="foot">No account yet? Register as a <a href="{{ route('register', 'client') }}">client</a> or a <a href="{{ route('register', 'owner') }}">property owner</a>.<br>Staff accounts are created by an administrator.</p>
+    <p class="form-hint mt">No account yet? Register as a <a class="text-link" href="{{ route('register', 'client') }}">client</a> or a <a class="text-link" href="{{ route('register', 'owner') }}">property owner</a>.<br>Staff accounts are created by an administrator.</p>
 @endsection

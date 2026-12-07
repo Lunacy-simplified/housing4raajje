@@ -3,5 +3,5 @@
 --}}
 <form method="POST" action="{{ route('logout') }}">
     @csrf
-    <button type="submit" class="btn btn-n">Log out</button>
+    <button type="submit" class="btn btn-sm">Log out</button>
 </form>

@@ -1,29 +1,20 @@
 {{-- Email and phone verification reminders, shown on dashboards until both are verified. --}}
 @php($user = auth()->user())
 @unless ($user->hasVerifiedEmail() && $user->hasVerifiedPhone())
-    <div class="split">
-        @unless ($user->hasVerifiedEmail())
-            <section class="card narrow">
-                <div class="row">
-                    <h2 class="h">Email</h2>
-                    <span class="b b-warn">Not verified</span>
-                </div>
-                <p class="hint">{{ $user->email }}. Verify your email to use restricted features.</p>
-                <form method="POST" action="{{ route('verification.send') }}">
+    @unless ($user->hasVerifiedEmail())
+        <div class="alert alert-warning">
+            <div>
+                <span>{{ $user->email }} isn’t verified. Verify your email to use restricted features.</span>
+                <form method="POST" action="{{ route('verification.send') }}" class="mt">
                     @csrf
-                    <button type="submit" class="btn btn-s">Resend verification email</button>
+                    <button type="submit" class="text-link text-link-sm">Resend verification email</button>
                 </form>
-            </section>
-        @endunless
-        @unless ($user->hasVerifiedPhone())
-            <section class="card narrow">
-                <div class="row">
-                    <h2 class="h">Phone</h2>
-                    <span class="b b-warn">Not verified</span>
-                </div>
-                <p class="hint mono">{{ $user->phone ?? 'Not set' }}</p>
-                <a href="{{ route('phone.verification.show') }}" class="btn btn-s">Verify my phone</a>
-            </section>
-        @endunless
-    </div>
+            </div>
+        </div>
+    @endunless
+    @unless ($user->hasVerifiedPhone())
+        <div class="alert alert-info">
+            <span>Your phone number ({{ $user->phone ?? 'not set' }}) isn’t verified yet. <a class="text-link" href="{{ route('phone.verification.show') }}">Verify your phone</a></span>
+        </div>
+    @endunless
 @endunless

@@ -10,8 +10,8 @@
 
 @section('content')
     <div>
-        <h1 class="t">Set up your account</h1>
-        <p class="sub">Welcome to the team. Choose a password to finish setting up your staff account.</p>
+        <h1 class="page-title">Set up your account</h1>
+        <p class="page-subtitle">Welcome to the team. Choose a password to finish setting up your staff account.</p>
     </div>
 
     <form method="POST" action="{{ route('staff-invite.accept') }}">
@@ -19,32 +19,32 @@
 
         <input type="hidden" name="token" value="{{ $token }}">
 
-        <div class="fld">
-            <label for="email">Work email</label>
+        <div class="form-group">
+            <label class="form-label" for="email">Work email</label>
             <input id="email" type="email" name="email" value="{{ old('email', $email) }}" required autocomplete="email"
-                class="in @error('email') bad @enderror" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                class="form-control @error('email') is-invalid @enderror" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
             @error('email')
-                <span id="email-error" class="err" role="alert">{{ $message }}</span>
+                <span id="email-error" class="form-error" role="alert">{{ $message }}</span>
             @enderror
         </div>
 
-        <div class="fld">
-            <label for="password">Password</label>
+        <div class="form-group">
+            <label class="form-label" for="password">Password</label>
             <input id="password" type="password" name="password" required autofocus autocomplete="new-password"
-                class="in @error('password') bad @enderror" aria-describedby="password-hint @error('password') password-error @enderror" @error('password') aria-invalid="true" @enderror>
-            <span id="password-hint" class="hint">At least 8 characters, with letters and numbers</span>
+                class="form-control @error('password') is-invalid @enderror" aria-describedby="password-hint @error('password') password-error @enderror" @error('password') aria-invalid="true" @enderror>
+            <span id="password-hint" class="form-hint">At least 8 characters, with letters and numbers</span>
             @error('password')
-                <span id="password-error" class="err" role="alert">{{ $message }}</span>
+                <span id="password-error" class="form-error" role="alert">{{ $message }}</span>
             @enderror
         </div>
 
-        <div class="fld">
-            <label for="password_confirmation">Confirm password</label>
-            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" class="in">
+        <div class="form-group">
+            <label class="form-label" for="password_confirmation">Confirm password</label>
+            <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" class="form-control">
         </div>
 
-        <button type="submit" class="btn btn-p">Set password</button>
+        <button type="submit" class="btn btn-primary btn-block">Set password</button>
     </form>
 
-    <p class="hint">This link works once and is valid for 24 hours. If it has expired, ask your administrator to resend it.</p>
+    <p class="form-hint mt">This link works once and is valid for 24 hours. If it has expired, ask your administrator to resend it.</p>
 @endsection

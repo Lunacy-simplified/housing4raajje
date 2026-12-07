@@ -4,39 +4,34 @@
 @section('title', 'Notifications')
 
 @section('content')
-    <div class="ph">
+    <div class="page-header">
         <div>
-            <h1 class="t">Notifications</h1>
+            <h1 class="page-title">Notifications</h1>
         </div>
     </div>
 
-    <section class="card flush">
-        <div class="sx">
-        <table class="tbl">
-            <tbody>
+    <div class="stack">
+        <section class="card">
+            <div class="item-list">
                 @forelse ($notifications as $notification)
-                    <tr>
-                        <td>
+                    <div class="item-list-row">
+                        <span class="unread-dot @if ($notification->read_at) is-read @endif"></span>
+                        <div class="item-list-body">
                             <b>{{ $notification->data['title'] }}</b>
                             @if (! $notification->read_at)
-                                <span class="b b-warn">New</span>
+                                <span class="badge badge-info">New</span>
                             @endif
                             <small>{{ $notification->data['body'] }}</small>
-                        </td>
-                        <td class="muted">{{ $notification->created_at->diffForHumans() }}</td>
-                        <td class="r">
-                            @if ($notification->data['url'])
-                                <a href="{{ $notification->data['url'] }}" class="act">Open</a>
-                            @endif
-                        </td>
-                    </tr>
+                            <small>{{ $notification->created_at->diffForHumans() }}</small>
+                        </div>
+                        @if ($notification->data['url'])
+                            <a href="{{ $notification->data['url'] }}" class="btn btn-sm">Open</a>
+                        @endif
+                    </div>
                 @empty
-                    <tr>
-                        <td class="empty">Nothing yet.</td>
-                    </tr>
+                    <div class="empty-state">Nothing yet.</div>
                 @endforelse
-            </tbody>
-        </table>
-        </div>
-    </section>
+            </div>
+        </section>
+    </div>
 @endsection

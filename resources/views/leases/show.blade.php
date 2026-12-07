@@ -4,26 +4,34 @@
 @section('title', $lease->reference)
 
 @section('content')
-    <div class="ph">
+    <div class="page-header">
         <div>
-            <span class="crumb"><a href="{{ route('leases.index') }}">Leases</a></span>
-            <h1 class="t">{{ $lease->reference }}</h1>
-            <p class="sub"><x-pill :status="$lease->status" /></p>
+            <a class="page-back" href="{{ route('leases.index') }}">Leases</a>
+            <h1 class="page-title">{{ $lease->reference }}</h1>
+            <div class="page-tags"><x-pill :status="$lease->status" /></div>
         </div>
     </div>
 
-    <div class="split">
-        <div class="stack wide">
+    <div class="layout-split">
+        <div class="stack">
             @include('leases.contract')
         </div>
 
         @if ($lease->status === 'pending_signature' && ! $lease->signatures->contains('party', $party))
-            <form method="POST" action="{{ route('leases.sign', $lease) }}" class="card narrow">
+            <form method="POST" action="{{ route('leases.sign', $lease) }}" class="card">
                 @csrf
-                <h2 class="h">Sign this lease</h2>
-                <p class="hint">By signing you agree to the terms shown. Enter your password to confirm it's you. The lease starts once both the client and the owner have signed.</p>
-                <x-field name="password" label="Your password" type="password" autocomplete="current-password" required />
-                <button type="submit" class="btn btn-p">Sign lease</button>
+                <div class="card-header">
+                    <h2 class="card-title">Sign this lease</h2>
+                </div>
+                <div class="card-body">
+                    <p class="form-hint">By signing you agree to the terms shown. Enter your password to confirm it's you. The lease starts once both the client and the owner have signed.</p>
+                    <div class="mt">
+                        <x-field name="password" label="Your password" type="password" autocomplete="current-password" required />
+                    </div>
+                </div>
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary">Sign lease</button>
+                </div>
             </form>
         @endif
     </div>
