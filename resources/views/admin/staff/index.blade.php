@@ -20,69 +20,64 @@
     </div>
 
     <div class="stack">
-        <form method="GET" action="{{ route('admin.staff.index') }}" class="card">
-            <div class="filter-bar">
-                <div class="form-group">
-                    <label class="form-label" for="role">Role</label>
-                    <select name="role" id="role" class="form-control form-select">
-                        <option value="">All roles</option>
-                        @foreach ($roles as $role)
-                            <option value="{{ $role->code }}" @selected(request('role') === $role->code)>{{ $role->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="branch_id">Branch</label>
-                    <select name="branch_id" id="branch_id" class="form-control form-select">
-                        <option value="">All branches</option>
-                        @foreach ($branches as $branch)
-                            <option value="{{ $branch->id }}" @selected((string) request('branch_id') === (string) $branch->id)>{{ $branch->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="status">Status</label>
-                    <select name="status" id="status" class="form-control form-select">
-                        <option value="">All statuses</option>
-                        <option value="active" @selected(request('status') === 'active')>Active</option>
-                        <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
-                    </select>
-                </div>
-
-                <div class="filter-bar-end page-actions">
-                    <button type="submit" class="btn btn-sm">Filter</button>
-                    <a href="{{ route('admin.staff.index') }}" class="text-link">Clear filters</a>
-                </div>
-            </div>
-        </form>
-
+        {{-- Slate mock: the filters sit in the table card's top bar; 9 columns are folded into 5
+             (email and staff code under the name, job title under the role, phone on the edit page). --}}
         <section class="card">
+            <form method="GET" action="{{ route('admin.staff.index') }}" class="filter-bar">
+                <label class="visually-hidden" for="role">Role</label>
+                <select name="role" id="role" class="form-control form-select">
+                    <option value="">All roles</option>
+                    @foreach ($roles as $role)
+                        <option value="{{ $role->code }}" @selected(request('role') === $role->code)>{{ $role->name }}</option>
+                    @endforeach
+                </select>
+
+                <label class="visually-hidden" for="branch_id">Branch</label>
+                <select name="branch_id" id="branch_id" class="form-control form-select">
+                    <option value="">All branches</option>
+                    @foreach ($branches as $branch)
+                        <option value="{{ $branch->id }}" @selected((string) request('branch_id') === (string) $branch->id)>{{ $branch->name }}</option>
+                    @endforeach
+                </select>
+
+                <label class="visually-hidden" for="status">Status</label>
+                <select name="status" id="status" class="form-control form-select">
+                    <option value="">All statuses</option>
+                    <option value="active" @selected(request('status') === 'active')>Active</option>
+                    <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
+                </select>
+
+                <button type="submit" class="btn btn-sm">Filter</button>
+                <a href="{{ route('admin.staff.index') }}" class="text-link filter-bar-end">Clear filters</a>
+            </form>
+
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th scope="col">Staff code</th>
-                            <th scope="col">Name</th>
-                            <th scope="col">Phone</th>
+                            <th scope="col">Staff member</th>
                             <th scope="col">Role</th>
                             <th scope="col">Branch</th>
-                            <th scope="col">Job title</th>
                             <th scope="col">Status</th>
                             <th scope="col">Last login</th>
-                            <th scope="col" class="cell-end">Actions</th>
+                            <th scope="col" class="cell-end"><span class="visually-hidden">Actions</span></th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($staff as $member)
                             <tr>
-                                <td class="text-mono">{{ $member->staffProfile->staff_code }}</td>
-                                <td><b>{{ $member->name }}</b><small>{{ $member->email }}</small></td>
-                                <td>{{ $member->phone }}</td>
-                                <td>{{ $member->role->name }}</td>
-                                <td>{{ $member->staffProfile->branch?->name ?? '—' }}</td>
-                                <td>{{ $member->staffProfile->job_title }}</td>
+                                <td>
+                                    <b>{{ $member->name }}</b>
+                                    <small>{{ $member->email }}</small>
+                                    <small class="text-mono">{{ $member->staffProfile->staff_code }}</small>
+                                </td>
+                                <td>
+                                    <b>{{ $member->role->name }}</b>
+                                    @if ($member->staffProfile->job_title)
+                                        <small>{{ $member->staffProfile->job_title }}</small>
+                                    @endif
+                                </td>
+                                <td>{{ $member->staffProfile->branch?->name ?? 'All branches' }}</td>
                                 <td>
                                     @if ($member->is_active)
                                         <span class="badge badge-success">Active</span>
@@ -98,7 +93,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="9" class="empty-state">No staff match these filters.</td>
+                                <td colspan="6" class="empty-state">No staff match these filters.</td>
                             </tr>
                         @endforelse
                     </tbody>

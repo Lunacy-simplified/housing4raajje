@@ -59,7 +59,7 @@
                         </div>
                         <span id="phone-hint" class="form-hint">Changing it resets their phone verification.</span>
                         @error('phone')
-                            <span id="phone-error" class="form-error">{{ $message }}</span>
+                            <span id="phone-error" class="form-error" role="alert">{{ $message }}</span>
                         @enderror
                     </div>
 

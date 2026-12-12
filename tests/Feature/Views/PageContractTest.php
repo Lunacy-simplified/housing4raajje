@@ -45,7 +45,7 @@ class PageContractTest extends TestCase
     /** Checks the page uses the shared design (layout + stylesheet). */
     private function assertUsesDesign($response): void
     {
-        $response->assertSee(asset('css/h4r.css'), false);
+        $response->assertSee(asset('css/redesign.css'), false);
     }
 
     /** Checks a form posts to the right place and has the security token. */
@@ -84,7 +84,7 @@ class PageContractTest extends TestCase
         ]);
 
         $response = $this->get(route('login'));
-        $response->assertSee('class="err"', false);
+        $response->assertSee('class="form-error"', false);
         $response->assertSee('aria-invalid="true"', false);
         $response->assertSee('value="client@example.com"', false);
         $response->assertDontSee('value="wrong-password"', false);
@@ -388,7 +388,7 @@ class PageContractTest extends TestCase
 
         $this->actingAs($admin)
             ->get(route('admin.staff.edit', $admin))
-            ->assertSee('class="err" role="alert"', false);
+            ->assertSee('class="form-error" role="alert"', false);
     }
 
     // ---------------------------------------------------------------
@@ -403,7 +403,7 @@ class PageContractTest extends TestCase
 
         $this->assertUsesDesign($response);
         $response->assertSee('Welcome, Dash Admin');
-        $response->assertSee('class="side"', false);
+        $response->assertSee('class="sidebar"', false);
         $this->assertPostForm($response, route('logout'));
     }
 
@@ -414,9 +414,63 @@ class PageContractTest extends TestCase
         $response = $this->actingAs($client)->get(route('client.dashboard'))->assertOk();
 
         $this->assertUsesDesign($response);
-        $response->assertSee('class="tnav"', false);
-        $response->assertSee('Not verified');
+        $response->assertSee('class="topnav"', false);
+        $response->assertSee('isn’t verified. Verify your email');
         $this->assertPostForm($response, route('verification.send'));
         $response->assertSee('href="' . route('phone.verification.show') . '"', false);
+    }
+
+    // ---------------------------------------------------------------
+    // Slate mock details (folders 1 and 2 of the redesign)
+    // ---------------------------------------------------------------
+
+    public function test_login_page_matches_the_slate_mock(): void
+    {
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('Welcome back to Housing 4 Raajje.')
+            ->assertSee('New to H4R?')
+            ->assertSeeInOrder(['Register as a client', 'Register as a property owner'])
+            ->assertSee('Staff accounts are created by an administrator.');
+    }
+
+    public function test_register_page_puts_the_switch_above_the_heading(): void
+    {
+        $this->get(route('register', 'owner'))
+            ->assertOk()
+            ->assertSeeInOrder(['aria-label="Account type"', 'Create an owner account'], false);
+
+        $this->get(route('register', 'client'))
+            ->assertOk()
+            ->assertSee('Create a client account');
+    }
+
+    public function test_staff_list_folds_details_into_five_columns(): void
+    {
+        $admin = User::factory()->role('system_admin')->create();
+        $member = $this->makeStaff('receptionist', 'Mariyam Liusha');
+
+        $response = $this->actingAs($admin)->get(route('admin.staff.index'))->assertOk();
+
+        // Name, email and staff code sit together in the first column.
+        $response->assertSeeInOrder(['Mariyam Liusha', $member->email, $member->staffProfile->staff_code]);
+        $response->assertSee('>Staff member</th>', false);
+        $response->assertDontSee('>Job title</th>', false);
+        $response->assertDontSee('>Phone</th>', false);
+        // The filters live inside the table card, and their labels are still there for screen readers.
+        $response->assertSee('<label class="visually-hidden" for="role">Role</label>', false);
+    }
+
+    public function test_field_component_links_errors_for_screen_readers(): void
+    {
+        $admin = User::factory()->role('system_admin')->create();
+
+        $response = $this->actingAs($admin)
+            ->from(route('admin.staff.create'))
+            ->followingRedirects()
+            ->post(route('admin.staff.store'), []);
+
+        $response->assertSee('aria-describedby="email-error"', false);
+        $response->assertSee('<span id="email-error" class="form-error" role="alert">', false);
     }
 }

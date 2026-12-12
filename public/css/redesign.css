@@ -308,6 +308,7 @@ a { color: inherit; text-decoration: none; }
    ----------------------------------------------------------------------------- */
 .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
 .stack > * + * { margin-top: var(--space-7); }          /* vertical rhythm between cards */
+.stack-sm > * + * { margin-top: var(--space-3); }       /* tighter rhythm, e.g. stacked full-width buttons */
 
 .card-header {
   display: flex;
@@ -577,7 +578,7 @@ a { color: inherit; text-decoration: none; }
    ----------------------------------------------------------------------------- */
 .auth-page { min-height: 700px; display: flex; align-items: center; justify-content: center; padding: 44px var(--space-7); }
 .auth-card { width: var(--auth-card-width); max-width: 100%; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-13) var(--space-13) var(--space-12); }
-.auth-logo svg { height: 104px; width: auto; display: block; margin: 0 auto var(--space-10); }
+.auth-logo svg { height: 104px; width: auto; display: block; margin: 0 auto var(--space-10); color: #111111; } /* black, like the top-bar logo */
 .auth-card .page-title { font-size: var(--text-3xl); }
 .auth-card .page-subtitle { margin-bottom: var(--space-9); }
 .auth-card .form-group { margin-bottom: var(--space-6); }

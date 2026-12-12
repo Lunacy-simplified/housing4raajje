@@ -9,14 +9,21 @@
 @section('title', 'Register as ' . ucfirst($type))
 
 @section('content')
-    <h1 class="page-title">Register as {{ ucfirst($type) }}</h1>
-
-    <nav class="segmented mt" aria-label="Account type">
+    {{-- Slate mock: the account-type switch sits above the heading. --}}
+    <nav class="segmented" aria-label="Account type">
         <a class="segmented-item @if ($type === 'client') is-active @endif" href="{{ route('register', 'client') }}" @if ($type === 'client') aria-current="page" @endif>Client</a>
         <a class="segmented-item @if ($type === 'owner') is-active @endif" href="{{ route('register', 'owner') }}" @if ($type === 'owner') aria-current="page" @endif>Property owner</a>
     </nav>
 
-    <form method="POST" action="{{ route('register', $type) }}" class="mt">
+    @if ($type === 'owner')
+        <h1 class="page-title mt">Create an owner account</h1>
+        <p class="page-subtitle">List your apartments and track rent in one place.</p>
+    @else
+        <h1 class="page-title mt">Create a client account</h1>
+        <p class="page-subtitle">Search homes, book viewings and sign your lease online.</p>
+    @endif
+
+    <form method="POST" action="{{ route('register', $type) }}">
         @csrf
 
         <div class="form-group">
@@ -90,5 +97,5 @@
         <button type="submit" class="btn btn-primary btn-block">Create account</button>
     </form>
 
-    <p class="form-hint mt">Already have an account? <a class="text-link" href="{{ route('login') }}">Sign in</a></p>
+    <p class="form-hint text-center mt">Already have an account? <a class="text-link" href="{{ route('login') }}">Sign in</a></p>
 @endsection

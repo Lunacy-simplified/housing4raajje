@@ -42,7 +42,7 @@
                     </div>
                     <span id="phone-hint" class="form-hint">7 digits, starting with 7 or 9</span>
                     @error('phone')
-                        <span id="phone-error" class="form-error">{{ $message }}</span>
+                        <span id="phone-error" class="form-error" role="alert">{{ $message }}</span>
                     @enderror
                 </div>
 

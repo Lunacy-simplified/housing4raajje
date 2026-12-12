@@ -9,6 +9,7 @@
 
 @section('content')
     <h1 class="page-title">Sign in</h1>
+    <p class="page-subtitle">Welcome back to Housing 4 Raajje.</p>
 
     @include('partials.status')
 
@@ -43,5 +44,10 @@
         <button type="submit" class="btn btn-primary btn-block mt">Sign in</button>
     </form>
 
-    <p class="form-hint mt">No account yet? Register as a <a class="text-link" href="{{ route('register', 'client') }}">client</a> or a <a class="text-link" href="{{ route('register', 'owner') }}">property owner</a>.<br>Staff accounts are created by an administrator.</p>
+    <p class="divider-label">New to H4R?</p>
+    <div class="stack-sm">
+        <a class="btn btn-block" href="{{ route('register', 'client') }}">Register as a client</a>
+        <a class="btn btn-block" href="{{ route('register', 'owner') }}">Register as a property owner</a>
+    </div>
+    <p class="form-hint text-center mt">Staff accounts are created by an administrator.</p>
 @endsection
