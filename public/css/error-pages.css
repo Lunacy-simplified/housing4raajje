@@ -1,0 +1,101 @@
+/* =============================================================================
+   H4R error pages (403, 404, 419, 429, 500, 503)
+   Loaded only by resources/views/layouts/error.blade.php, after redesign.css,
+   so it can use the Slate tokens (--color-*, --space-*, --font-*).
+   Design: a centred icon tile, title, message, a side-stripe "Error 404" tag
+   (same shape as the status badges) and one blue button.
+   The tile and tag colour says how serious it is:
+     .error-primary  404            (indigo)
+     .error-danger   403, 500       (raspberry)
+     .error-warning  419, 429       (violet)
+     .error-neutral  503            (slate grey)
+   ============================================================================= */
+
+.error-page {
+  min-height: calc(100vh - var(--topbar-height));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* never wider than the screen */
+  place-items: center;
+  padding: 48px var(--space-9) 56px;
+}
+
+.error-box {
+  width: min(100%, 520px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  /* Each tone sets these two; the default is indigo (404). */
+  --error-color: var(--color-primary);
+  --error-tint: var(--color-primary-tint);
+}
+.error-danger  { --error-color: var(--color-danger);  --error-tint: var(--color-danger-tint); }
+.error-warning { --error-color: var(--color-warning); --error-tint: var(--color-warning-tint); }
+.error-neutral { --error-color: var(--color-neutral); --error-tint: var(--color-neutral-tint); }
+
+.error-icon {
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-10);
+  border-radius: var(--radius-card);
+  background: var(--error-tint);
+  color: var(--error-color);
+}
+.error-icon svg { width: 56px; height: 56px; }
+
+.error-eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+}
+
+.error-title {
+  margin: 0;
+  font: var(--weight-medium) clamp(28px, 5vw, 38px) / var(--leading-tight) var(--font-heading);
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+
+.error-message {
+  max-width: 430px;
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-md);
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+/* "Error 404" tag: the same side-stripe shape as the status badges. */
+.error-code {
+  margin-top: var(--space-9);
+  padding: 3px 9px 3px 11px;
+  font: var(--text-xs2) var(--font-mono);
+  color: var(--error-color);
+  background: var(--color-surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  box-shadow: var(--shadow-badge-edge);
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-11);
+}
+
+.error-foot {
+  margin: 44px 0 0;
+  font-size: var(--text-xs2);
+  color: var(--color-muted);
+}
+
+@media (max-width: 520px) {
+  .error-page { padding: 32px var(--space-7) 48px; }
+  .error-icon { width: 88px; height: 88px; }
+  .error-icon svg { width: 48px; height: 48px; }
+  .error-foot { margin-top: 32px; }
+}

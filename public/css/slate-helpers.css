@@ -1,0 +1,101 @@
+/* =============================================================================
+   Slate app helpers
+   The mock-up draws controls as static divs and does not include browser
+   controls (pagination, real validation, <details>, file inputs). These rules
+   use only the tokens from redesign.css and exist so real Blade pages can use
+   the design system without inventing a second visual language.
+   ============================================================================= */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.table-scroll { overflow-x: auto; }
+
+.form-error {
+    font-size: var(--text-xs2);
+    color: var(--color-danger);
+    font-weight: var(--weight-medium);
+}
+
+.form-control.is-invalid { border-color: var(--color-danger); }
+.form-control.is-code {
+    font-family: var(--font-mono);
+    letter-spacing: .35em;
+    text-align: center;
+}
+
+/* Real checkboxes inside .form-check rows. */
+.form-check input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    accent-color: var(--color-primary);
+}
+
+/* Links that are real <button> elements (row actions, resend forms). */
+button.text-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--color-primary);
+}
+button.text-link.text-link-sm { font-size: var(--text-sm); }
+
+/* Row/detail disclosures used by inquiries, applications and escalation forms. */
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary:not(.btn) { color: var(--color-primary); }
+details.add[open] > summary { margin-bottom: var(--space-7); }
+
+/* Real photo uploads in property cards and galleries. */
+img.photo-placeholder {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Laravel's bootstrap-4 paginator, drawn with Slate tokens. */
+.pg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+}
+.pagination {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+.pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+}
+.pagination a.page-link { color: var(--color-primary); }
+.pagination .active .page-link {
+    background: var(--color-primary-tint);
+    border-color: var(--color-primary-tint);
+    color: var(--color-primary);
+    font-weight: var(--weight-medium);
+}
+.pagination .disabled .page-link { color: var(--color-placeholder); }

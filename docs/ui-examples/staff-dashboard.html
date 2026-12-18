@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H4R · Staff dashboard</title>
+<link rel="stylesheet" href="redesign.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="topbar-brand" href="#"><svg viewBox="430 225 675 375" role="img" aria-label="H4R"><g fill="currentColor"><path d="M440 405 L494 372 V592 H440 Z"/><rect x="494" y="465" width="102" height="40"/><path d="M596 330 L768 233 L968 355 H907 L768 270 L638 345 V520 L596 555 Z"/><rect x="733" y="322" width="30" height="28"/><rect x="775" y="322" width="30" height="28"/><rect x="733" y="362" width="30" height="28"/><rect x="775" y="362" width="30" height="28"/><path fill-rule="evenodd" d="M626 552 L857 383 V592 H816 V552 Z M730 513 L816 447 V513 Z"/><rect x="878" y="510" width="29" height="82"/><path d="M878 378 H1015 C1055 378 1082 405 1082 442 C1082 480 1052 508 1012 510 H1005 L1095 592 H1030 L898 474 H1010 C1030 474 1040 460 1040 442 C1040 424 1030 418 1012 418 H878 Z"/></g></svg></a>
+    <span class="topbar-portal">Property specialist · Malé</span>
+    <div class="topbar-right">
+      <span class="notif-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><i class="notif-bell-dot"></i></span>
+      <span class="avatar">PS</span>
+      <span class="topbar-user">Property Specialist</span>
+      <a class="btn btn-sm" href="#">Log out</a>
+    </div>
+  </header>
+  <div class="app-shell">
+    <nav class="sidebar">
+      <a class="sidebar-link is-active" href="#">Dashboard</a>
+      <a class="sidebar-link" href="#">Branch report</a>
+      <a class="sidebar-link" href="#">Branch staff</a>
+      <a class="sidebar-link" href="#">Escalations</a>
+      <div class="sidebar-group-label">Work</div>
+      <a class="sidebar-link" href="#">Properties</a>
+      <a class="sidebar-link" href="#">Applications</a>
+      <a class="sidebar-link" href="#">Viewings</a>
+      <a class="sidebar-link" href="#">Leases</a>
+      <a class="sidebar-link" href="#">Maintenance</a>
+      <div class="sidebar-group-label">Front desk</div>
+      <a class="sidebar-link" href="#">Inquiries</a>
+      <a class="sidebar-link" href="#">Support tickets</a>
+      <a class="sidebar-link" href="#">Contacts</a>
+      <a class="sidebar-link" href="#">Messages</a>
+    </nav>
+    <div class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Welcome, Property Specialist</h1>
+        <div class="page-subtitle">Malé branch · your work queues</div>
+      </div>
+    </div>
+    <div class="alert alert-info">Your email is verified. Your phone number (+960 7000003) isn’t verified yet. <a class="text-link" href="#">Verify your phone</a></div>
+    <div class="stat-grid">
+      <a class="stat-card" href="#"><span class="stat-label">Properties to check</span><b class="stat-value">1</b><em class="stat-link">Open queue →</em></a>
+      <a class="stat-card" href="#"><span class="stat-label">Applications to review</span><b class="stat-value">1</b><em class="stat-link">Open queue →</em></a>
+      <a class="stat-card" href="#"><span class="stat-label">Viewings to schedule</span><b class="stat-value">1</b><em class="stat-link">Open queue →</em></a>
+      <a class="stat-card" href="#"><span class="stat-label">Leases awaiting signature</span><b class="stat-value">0</b></a>
+      <a class="stat-card" href="#"><span class="stat-label">Open maintenance</span><b class="stat-value">1</b><em class="stat-link">Open queue →</em></a>
+      <a class="stat-card" href="#"><span class="stat-label">Open inquiries</span><b class="stat-value">2</b><em class="stat-link">Open queue →</em></a>
+      <a class="stat-card" href="#"><span class="stat-label">My open tickets</span><b class="stat-value">0</b></a>
+    </div>
+    <section class="card">
+      <div class="card-header"><h2 class="card-title">Today</h2></div>
+      <div class="item-list">
+        <div class="item-list-row">
+          <span class="unread-dot"></span>
+          <div class="item-list-body"><b>Viewing: Rose Villa with Rental Client Account</b><small>Requested yesterday · needs a date</small></div>
+          <a class="btn btn-sm" href="#">Open</a>
+        </div>
+        <div class="item-list-row">
+          <span class="unread-dot"></span>
+          <div class="item-list-body"><b>Coral Court is waiting for review</b><small>Submitted by Property Owner Account · 1 day ago</small></div>
+          <a class="btn btn-sm" href="#">Open</a>
+        </div>
+      </div>
+    </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>

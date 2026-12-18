@@ -9,95 +9,97 @@
 @section('content')
     @php($logs = auth()->user()->hasRole('property_specialist', 'branch_manager'))
 
-    <div class="ph">
+    <div class="page-header">
         <div>
-            <h1 class="t">Viewings</h1>
+            <h1 class="page-title">Viewings</h1>
         </div>
     </div>
 
-    <nav class="seg" aria-label="Which viewings">
-        <a href="{{ route('staff.viewings.index') }}" @class(['on' => $open])>Open</a>
-        <a href="{{ route('staff.viewings.index', ['show' => 'past']) }}" @class(['on' => ! $open])>Past</a>
+    <nav class="segmented" aria-label="Which viewings">
+        <a class="segmented-item @if ($open) is-active @endif" href="{{ route('staff.viewings.index') }}">Open</a>
+        <a class="segmented-item @if (! $open) is-active @endif" href="{{ route('staff.viewings.index', ['show' => 'past']) }}">Past</a>
     </nav>
 
     @include('partials.errors')
 
-    <section class="card flush">
-        <div class="sx">
-            <table class="tbl">
-                <thead>
-                    <tr>
-                        <th scope="col">Property</th>
-                        <th scope="col">Client</th>
-                        <th scope="col">When</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">{{ $open ? 'Actions' : 'Feedback' }}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($viewings as $viewing)
+    <div class="stack mt">
+        <section class="card">
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
                         <tr>
-                            <td>
-                                <b>{{ $viewing->property->house_name }}</b>
-                                <small class="mono">{{ $viewing->property->reference }}</small>
-                            </td>
-                            <td><b>{{ $viewing->client->name }}</b><small>{{ $viewing->client->phone }}</small></td>
-                            <td>
-                                {{ $viewing->scheduled_for?->format('j M Y, g:i a') ?? 'Not booked' }}
-                                <small>Asked {{ $viewing->requested_at->diffForHumans() }}</small>
-                            </td>
-                            <td><x-pill :status="$viewing->status" /></td>
-                            <td>
-                                @if ($open)
-                                    <details>
-                                        <summary>{{ $viewing->scheduled_for ? 'Rebook' : 'Book a time' }}</summary>
-                                        <form method="POST" action="{{ route('staff.viewings.schedule', $viewing) }}" class="inline">
-                                            @csrf
-                                            @method('PATCH')
-                                            <input type="datetime-local" name="scheduled_for" class="in" aria-label="Date and time"
-                                                value="{{ $viewing->scheduled_for?->format('Y-m-d\TH:i') }}" required>
-                                            <button type="submit" class="btn btn-s">{{ $viewing->scheduled_for ? 'Rebook' : 'Book' }}</button>
-                                        </form>
-                                    </details>
-                                    @if ($logs)
+                            <th scope="col">Property</th>
+                            <th scope="col">Client</th>
+                            <th scope="col">When</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">{{ $open ? 'Actions' : 'Feedback' }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($viewings as $viewing)
+                            <tr>
+                                <td>
+                                    <b>{{ $viewing->property->house_name }}</b>
+                                    <small class="text-mono">{{ $viewing->property->reference }}</small>
+                                </td>
+                                <td><b>{{ $viewing->client->name }}</b><small>{{ $viewing->client->phone }}</small></td>
+                                <td>
+                                    {{ $viewing->scheduled_for?->format('j M Y, g:i a') ?? 'Not booked' }}
+                                    <small>Asked {{ $viewing->requested_at->diffForHumans() }}</small>
+                                </td>
+                                <td><x-pill :status="$viewing->status" /></td>
+                                <td>
+                                    @if ($open)
                                         <details>
-                                            <summary>Record outcome</summary>
-                                            <form method="POST" action="{{ route('staff.viewings.log', $viewing) }}" class="inline">
+                                            <summary class="text-link text-link-sm">{{ $viewing->scheduled_for ? 'Rebook' : 'Book a time' }}</summary>
+                                            <form method="POST" action="{{ route('staff.viewings.schedule', $viewing) }}" class="inline-actions mt">
                                                 @csrf
                                                 @method('PATCH')
-                                                <select name="status" class="in" aria-label="Outcome" required>
-                                                    <option value="">Outcome</option>
-                                                    <option value="completed">Completed</option>
-                                                    <option value="no_show">No show</option>
-                                                    <option value="declined">Declined</option>
-                                                    <option value="cancelled">Cancelled</option>
-                                                </select>
-                                                <select name="feedback_category_id" class="in" aria-label="Main feedback">
-                                                    <option value="">Main feedback</option>
-                                                    @foreach ($categories as $id => $label)
-                                                        <option value="{{ $id }}">{{ $label }}</option>
-                                                    @endforeach
-                                                </select>
-                                                <input name="staff_note" class="in" placeholder="What the client said" aria-label="Staff note" maxlength="1000">
-                                                <button type="submit" class="btn btn-n">Save outcome</button>
+                                                <input type="datetime-local" name="scheduled_for" class="form-control" aria-label="Date and time"
+                                                    value="{{ $viewing->scheduled_for?->format('Y-m-d\TH:i') }}" required>
+                                                <button type="submit" class="btn btn-sm">{{ $viewing->scheduled_for ? 'Rebook' : 'Book' }}</button>
                                             </form>
                                         </details>
+                                        @if ($logs)
+                                            <details class="mt">
+                                                <summary class="text-link text-link-sm">Record outcome</summary>
+                                                <form method="POST" action="{{ route('staff.viewings.log', $viewing) }}" class="inline-actions mt">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <select name="status" class="form-control form-select" aria-label="Outcome" required>
+                                                        <option value="">Outcome</option>
+                                                        <option value="completed">Completed</option>
+                                                        <option value="no_show">No show</option>
+                                                        <option value="declined">Declined</option>
+                                                        <option value="cancelled">Cancelled</option>
+                                                    </select>
+                                                    <select name="feedback_category_id" class="form-control form-select" aria-label="Main feedback">
+                                                        <option value="">Main feedback</option>
+                                                        @foreach ($categories as $id => $label)
+                                                            <option value="{{ $id }}">{{ $label }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <input name="staff_note" class="form-control grow" placeholder="What the client said" aria-label="Staff note" maxlength="1000">
+                                                    <button type="submit" class="btn btn-sm">Save outcome</button>
+                                                </form>
+                                            </details>
+                                        @endif
+                                    @else
+                                        {{ $viewing->feedbackCategory?->label ?? '—' }}
+                                        <small>{{ $viewing->staff_note }} @if ($viewing->loggedBy) · logged by {{ $viewing->loggedBy->name }} @endif</small>
                                     @endif
-                                @else
-                                    {{ $viewing->feedbackCategory?->label ?? '—' }}
-                                    <small>{{ $viewing->staff_note }} @if ($viewing->loggedBy) · logged by {{ $viewing->loggedBy->name }} @endif</small>
-                                @endif
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="empty">Nothing here.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </section>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="empty-state">Nothing here.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-    {{ $viewings->links('pagination::bootstrap-4') }}
+        {{ $viewings->links('pagination::bootstrap-4') }}
+    </div>
 @endsection

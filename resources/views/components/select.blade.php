@@ -4,7 +4,7 @@
 --}}
 @props(['name', 'label', 'options', 'value' => null, 'placeholder' => null, 'hint' => null])
 <x-field :name="$name" :label="$label" :hint="$hint">
-    <select id="{{ $name }}" name="{{ $name }}" {{ $attributes->class(['in', 'bad' => $errors->has($name)]) }}>
+    <select id="{{ $name }}" name="{{ $name }}" {{ $attributes->class(['form-control', 'form-select', 'is-invalid' => $errors->has($name)]) }}>
         @if ($placeholder !== null)
             <option value="">{{ $placeholder }}</option>
         @endif

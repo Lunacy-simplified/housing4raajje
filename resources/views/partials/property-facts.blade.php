@@ -1,7 +1,7 @@
 {{-- The facts of a property as label and value pairs. Needs $property with district and branch loaded. --}}
-<dl class="kv">
+<dl class="detail-list">
     <dt>Reference</dt>
-    <dd class="mono">{{ $property->reference }}</dd>
+    <dd class="text-mono">{{ $property->reference }}</dd>
     <dt>Address</dt>
     <dd>{{ $property->address() }}</dd>
     <dt>Type</dt>

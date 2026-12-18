@@ -17,21 +17,20 @@
 
 <body>
     <div class="app">
-        <header class="top">
-            <a class="brand" href="{{ route($user->dashboardRoute()) }}" aria-label="H4R home">
+        <header class="topbar">
+            <a class="topbar-brand" href="{{ route($user->dashboardRoute()) }}" aria-label="H4R home">
                 @include('partials.logo-mark')
             </a>
 
             @include('partials.nav-top')
 
-            <div class="who">
-                <button type="button" class="btn btn-n menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+            <div class="topbar-right">
                 @include('partials.account-links', ['class' => 'acct'])
                 @include('partials.logout')
             </div>
         </header>
 
-        <main class="wrap">
+        <main class="page-container">
             @include('partials.status')
             @yield('content')
         </main>

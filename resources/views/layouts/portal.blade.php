@@ -1,6 +1,7 @@
 {{--
     Layout for staff portals (admin, branch manager, property specialist, receptionist):
-    top bar (logo, notifications, the user's name, log out) + side menu + main area. Only for logged-in users.
+    top bar (logo, portal label, notifications, avatar, name, log out) + side menu + main area.
+    Only for logged-in users.
 
     How to use it in a page:
         @extends('layouts.portal')
@@ -21,21 +22,21 @@
 
 <body>
     <div class="app">
-        <header class="top">
-            <a class="brand" href="{{ route($user->dashboardRoute()) }}" aria-label="H4R home">
+        <header class="topbar">
+            <a class="topbar-brand" href="{{ route($user->dashboardRoute()) }}" aria-label="H4R home">
                 @include('partials.logo-mark')
             </a>
-            <div class="who">
-                <button type="button" class="btn btn-n menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+            <span class="topbar-portal">{{ $user->role->name }}@if ($user->staffProfile?->branch?->name) · {{ $user->staffProfile->branch->name }}@endif</span>
+            <div class="topbar-right">
                 @include('partials.account-links', ['class' => 'acct'])
                 @include('partials.logout')
             </div>
         </header>
 
-        <div class="shell">
+        <div class="app-shell">
             @include('partials.nav-side')
 
-            <main class="main">
+            <main class="main-content">
                 @include('partials.status')
                 @yield('content')
             </main>
