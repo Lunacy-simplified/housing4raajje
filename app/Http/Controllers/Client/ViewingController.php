@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Models\Property;
 use App\Models\Viewing;
+use App\Notifications\Notice;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
@@ -32,6 +33,19 @@ class ViewingController extends Controller
         $viewing->property_id = $property->id;
         $viewing->client_user_id = $user->id;
         $viewing->save();
+
+        Notice::to(
+            $property->branch->staff('property_specialist', 'receptionist')->get(),
+            "Viewing to book: {$property->reference}",
+            "{$user->name} wants to see {$property->house_name}.",
+            route('staff.viewings.index')
+        );
+        Notice::to(
+            $property->owner,
+            "Someone asked to view {$property->reference}",
+            'The branch will book a time and let you know.',
+            route('owner.properties.show', $property)
+        );
 
         return back()->with('status', 'Viewing requested. The branch will confirm a date and time.');
     }

@@ -54,6 +54,13 @@ class MessageController extends Controller
             return $thread;
         });
 
+        Notice::to(
+            $property->branch->staff('property_specialist', 'receptionist')->get(),
+            "New conversation: {$data['subject']}",
+            "{$user->name} about {$property->reference}: ".str($data['body'])->limit(100),
+            route('messages.show', $thread)
+        );
+
         return redirect()->route('messages.show', $thread)->with('status', 'Message sent.');
     }
 
@@ -71,6 +78,11 @@ class MessageController extends Controller
         $this->allowed($request, $thread);
 
         $data = $request->validate(['body' => ['required', 'string', 'max:2000']]);
+
+        // Staff who answer join the conversation, so they hear about the replies.
+        if ($request->user()->isStaff()) {
+            $thread->participants()->syncWithoutDetaching([$request->user()->id]);
+        }
 
         $this->post($thread, $request->user()->id, $data['body']);
 

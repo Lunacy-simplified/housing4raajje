@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\Inquiry;
 use App\Models\SupportTicket;
-use App\Models\User;
+use App\Models\Branch;
 use App\Notifications\Notice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -84,9 +84,6 @@ class InquiryController extends Controller
 
     private function specialists()
     {
-        return User::where('is_active', true)
-            ->whereHas('role', fn ($q) => $q->where('code', 'property_specialist'))
-            ->whereHas('staffProfile', fn ($q) => $q->where('branch_id', $this->branchId()))
-            ->orderBy('name');
+        return Branch::findOrFail($this->branchId())->staff('property_specialist')->orderBy('name');
     }
 }

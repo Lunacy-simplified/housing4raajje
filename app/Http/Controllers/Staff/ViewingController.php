@@ -37,11 +37,13 @@ class ViewingController extends Controller
         $viewing->status = 'scheduled';
         $viewing->save();
 
+        $when = $viewing->scheduled_for->format('j M Y, g:i a');
+        Notice::to($viewing->client, 'Your viewing is booked', "{$viewing->property->reference} on {$when}.", route('client.viewings.index'));
         Notice::to(
-            $viewing->client,
-            'Your viewing is booked',
-            "{$viewing->property->reference} on {$viewing->scheduled_for->format('j M Y, g:i a')}.",
-            route('client.viewings.index')
+            $viewing->property->owner,
+            "Viewing booked at {$viewing->property->reference}",
+            "{$viewing->client->name} will see it on {$when}.",
+            route('owner.properties.show', $viewing->property)
         );
 
         return back()->with('status', 'Viewing booked and the client was told.');

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\District;
 use App\Models\Property;
 use App\Models\PropertyPhoto;
+use App\Notifications\Notice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -86,6 +87,13 @@ class PropertyController extends Controller
         $property->verification_status = 'pending';
         $property->submitted_at = now();
         $property->save();
+
+        Notice::to(
+            $property->branch->staff('property_specialist', 'branch_manager')->get(),
+            "New property to check: {$property->reference}",
+            "{$property->owner->name} submitted {$property->house_name}, {$property->district->name}.",
+            route('staff.properties.show', $property)
+        );
 
         return back()->with('status', "Submitted to the {$property->branch->name} branch for review.");
     }

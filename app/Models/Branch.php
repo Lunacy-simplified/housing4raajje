@@ -49,6 +49,14 @@ class Branch extends Model
         return $this->hasMany(Property::class);
     }
 
+    /** Active staff of this branch with any of these roles, e.g. $branch->staff('property_specialist')->get(). */
+    public function staff(string ...$roles)
+    {
+        return User::where('is_active', true)
+            ->whereHas('role', fn ($q) => $q->whereIn('code', $roles))
+            ->whereHas('staffProfile', fn ($q) => $q->where('branch_id', $this->id));
+    }
+
     public function staffProfiles(): HasMany
     {
         return $this->hasMany(StaffProfile::class);

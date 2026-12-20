@@ -53,6 +53,12 @@ class MaintenanceController extends Controller
             ucfirst($data['category']).': '.str($data['description'])->limit(120),
             route('maintenance.index')
         );
+        Notice::to(
+            $property->branch->staff('property_specialist', 'receptionist')->get(),
+            "Repair reported at {$property->reference}: ".$data['priority'].' priority',
+            ucfirst($data['category']).': '.str($data['description'])->limit(120),
+            route('staff.maintenance.index')
+        );
 
         return back()->with('status', 'Maintenance request sent to the branch.');
     }

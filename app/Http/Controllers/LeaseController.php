@@ -69,6 +69,12 @@ class LeaseController extends Controller
                 "Both parties have signed. It runs from {$lease->start_date->format('j M Y')} to {$lease->end_date->format('j M Y')}.",
                 route('leases.show', $lease)
             );
+            Notice::to($lease->executedBy, "Lease {$lease->reference} is active", 'Both parties have signed.', route('staff.leases.show', $lease));
+        } else {
+            $otherParty = $party === 'client' ? 'owner' : 'client';
+            $signed = "{$request->user()->name} signed lease {$lease->reference}";
+            Notice::to($lease->{$otherParty}, $signed, 'It starts once you sign too.', route('leases.show', $lease));
+            Notice::to($lease->executedBy, $signed, "Waiting for the {$otherParty}.", route('staff.leases.show', $lease));
         }
 
         return back()->with('status', $lease->status === 'active' ? 'Signed. The lease is now active.' : 'Signed. Waiting for the other party.');

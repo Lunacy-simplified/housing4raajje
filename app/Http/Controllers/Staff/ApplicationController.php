@@ -49,6 +49,14 @@ class ApplicationController extends Controller
             $data['decision_note'] ?? 'The branch will prepare your lease next.',
             route('client.applications.index')
         );
+        Notice::to(
+            $application->property->owner,
+            "Application for {$application->property->reference} was {$data['decision']}",
+            $data['decision'] === 'approved'
+                ? "{$application->client->name} was approved. You will be asked to sign the lease."
+                : "{$application->client->name}'s application was not accepted.",
+            route('owner.properties.show', $application->property)
+        );
 
         return back()->with('status', "Application {$application->reference} {$data['decision']}.");
     }
