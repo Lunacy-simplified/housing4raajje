@@ -4,15 +4,10 @@
 @section('title', 'Owner payouts')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Owner payouts</h1>
-            <p class="page-subtitle">Rent collected for a month, minus the {{ $feePercent + 0 }}% management fee.</p>
-        </div>
-    </div>
+    <x-page-header title="Owner payouts" />
 
     <div class="stack">
-        <form method="POST" action="{{ route('admin.payouts.generate') }}" class="card">
+        <x-card as="form" method="POST" :action="route('admin.payouts.generate')" flush>
             @csrf
             <div class="filter-bar">
                 <x-field name="period_month" label="Prepare payouts for" type="month" :value="now()->format('Y-m')" required />
@@ -20,13 +15,13 @@
                     <button type="submit" class="btn btn-primary">Prepare payouts</button>
                 </div>
             </div>
-        </form>
+        </x-card>
 
         @error('bank_reference')
-            <div class="alert alert-danger" role="alert"><span>{{ $message }}</span></div>
+            <x-alert tone="danger">{{ $message }}</x-alert>
         @enderror
 
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -60,8 +55,7 @@
                                             <button type="submit" class="btn btn-sm">Mark as paid</button>
                                         </form>
                                     @else
-                                        <x-pill status="paid" />
-                                        <small>{{ $payout->paid_at->format('j M Y') }} · <span class="text-mono">{{ $payout->bank_reference }}</span></small>
+                                        {{ $payout->paid_at->format('j M Y') }}<small class="text-mono">{{ $payout->bank_reference }}</small>
                                     @endif
                                 </td>
                             </tr>
@@ -73,7 +67,7 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
 
         {{ $payouts->links('pagination::bootstrap-4') }}
     </div>

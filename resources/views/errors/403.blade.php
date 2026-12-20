@@ -4,7 +4,6 @@
 @section('title', 'Access denied')
 @section('tone', 'danger')
 @section('code', '403')
-@section('eyebrow', 'Access denied')
 @section('heading', "This door isn't for you.")
 @section('message', "You're in the right place, but your account doesn't have the key. If you think you should be here, ask an administrator.")
 

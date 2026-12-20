@@ -4,15 +4,10 @@
 @section('title', 'Support tickets')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Support tickets</h1>
-            <p class="page-subtitle">Tickets are created by routing an inquiry to a specialist.</p>
-        </div>
-    </div>
+    <x-page-header title="Support tickets" />
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -52,7 +47,7 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
 
         {{ $tickets->links('pagination::bootstrap-4') }}
     </div>

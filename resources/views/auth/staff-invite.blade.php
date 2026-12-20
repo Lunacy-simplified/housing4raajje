@@ -9,10 +9,7 @@
 @section('title', 'Set up your account')
 
 @section('content')
-    <div>
-        <h1 class="page-title">Set up your account</h1>
-        <p class="page-subtitle">Welcome to the team. Choose a password to finish setting up your staff account.</p>
-    </div>
+    <h1 class="page-title">Set up your account</h1>
 
     <form method="POST" action="{{ route('staff-invite.accept') }}">
         @csrf
@@ -46,5 +43,5 @@
         <button type="submit" class="btn btn-primary btn-block">Set password</button>
     </form>
 
-    <p class="form-hint mt">This link works once and is valid for 24 hours. If it has expired, ask your administrator to resend it.</p>
+    <p class="form-hint mt">Link expired? Ask your administrator to resend it.</p>
 @endsection

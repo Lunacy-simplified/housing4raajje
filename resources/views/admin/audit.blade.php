@@ -4,25 +4,20 @@
 @section('title', 'Audit log')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Audit log</h1>
-            <p class="page-subtitle">Entries are never edited or deleted.</p>
-        </div>
-    </div>
+    <x-page-header title="Audit log" />
 
     <div class="stack">
-        <form method="GET" action="{{ route('admin.audit.index') }}" class="card">
+        <x-card as="form" method="GET" :action="route('admin.audit.index')" flush>
             <div class="filter-bar">
                 <x-field name="action" label="Action starts with" :value="$action" placeholder="lease, payment, property..." />
                 <div class="filter-bar-end page-actions">
-                    <button type="submit" class="btn btn-sm">Filter</button>
+                    <x-search-button>Filter</x-search-button>
                     <a href="{{ route('admin.audit.index') }}" class="text-link">Clear</a>
                 </div>
             </div>
-        </form>
+        </x-card>
 
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -51,7 +46,7 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
 
         {{ $entries->links('pagination::bootstrap-4') }}
     </div>

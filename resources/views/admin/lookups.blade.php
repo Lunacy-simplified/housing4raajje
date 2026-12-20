@@ -7,22 +7,13 @@
 @section('title', 'Master data')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Master data</h1>
-            <p class="page-subtitle">The lists other screens choose from. Switching an item off hides it from new records only.</p>
-        </div>
-    </div>
+    <x-page-header title="Master data" subtitle="Switching an item off hides it from new records only." />
 
     @include('partials.errors')
 
     <div class="layout-grid-2">
         @foreach ($lists as $type => $list)
-            <section class="card">
-                <div class="card-header">
-                    <h2 class="card-title">{{ $list['heading'] }}</h2>
-                </div>
-
+            <x-card :title="$list['heading']" flush>
                 <div class="item-list">
                     @foreach ($list['items'] as $item)
                         <form method="POST" action="{{ route('admin.lookups.toggle', [$type, $item->id]) }}" class="item-list-row is-centered">
@@ -57,7 +48,7 @@
                         <button type="submit" class="btn btn-sm">Add</button>
                     </div>
                 </form>
-            </section>
+            </x-card>
         @endforeach
     </div>
 @endsection

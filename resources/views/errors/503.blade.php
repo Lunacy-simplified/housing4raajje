@@ -4,7 +4,6 @@
 @section('title', 'Down for maintenance')
 @section('tone', 'neutral')
 @section('code', '503')
-@section('eyebrow', 'Down for maintenance')
 @section('heading', "We're doing some upkeep.")
 @section('message', "H4R is down for a short while for maintenance. It'll be back soon.")
 

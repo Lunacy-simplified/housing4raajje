@@ -31,20 +31,21 @@ class LayoutTest extends TestCase
 
     public function test_stylesheet_and_logo_files_exist(): void
     {
-        // The Slate redesign: redesign.css is the design, slate-helpers.css covers browser controls.
-        $this->assertFileExists(public_path('css/redesign.css'));
-        $this->assertFileExists(public_path('css/slate-helpers.css'));
+        // One stylesheet (h4r.css) and one script (h4r.js).
+        $this->assertFileExists(public_path('css/h4r.css'));
+        $this->assertFileExists(public_path('js/h4r.js'));
         $this->assertFileExists(public_path('images/logo.svg'));
     }
 
-    public function test_slate_stylesheet_uses_the_agreed_fonts_and_colours(): void
+    public function test_stylesheet_uses_the_agreed_fonts_and_colours(): void
     {
-        $css = file_get_contents(public_path('css/redesign.css'));
+        $css = file_get_contents(public_path('css/h4r.css'));
 
-        $this->assertStringContainsString("'Fraunces'", $css);   // headings
-        $this->assertStringContainsString("'Inter'", $css);      // body text
-        $this->assertStringContainsString('#F6F7F9', $css);      // Slate page background
-        $this->assertStringContainsString('#3B5BDB', $css);      // Slate primary (indigo)
+        $this->assertStringContainsString("'Newsreader'", $css); // headings
+        $this->assertStringContainsString("'Figtree'", $css);    // body text
+        $this->assertStringContainsString('#F6F4EF', $css);      // sand page background
+        $this->assertStringContainsString('#0B6E69', $css);      // lagoon primary
+        $this->assertStringContainsString('#C4502D', $css);      // coral: waiting for you
     }
 
 
@@ -57,7 +58,7 @@ class LayoutTest extends TestCase
         $html = $this->renderInLayout('layouts.auth');
 
         $this->assertStringContainsString('<title>Test page · H4R</title>', $html);
-        $this->assertStringContainsString(asset('css/redesign.css'), $html);
+        $this->assertStringContainsString(asset('css/h4r.css'), $html);
         $this->assertStringContainsString('aria-label="H4R Property Management logo"', $html);
         $this->assertStringContainsString('<p>PAGE BODY</p>', $html);
     }

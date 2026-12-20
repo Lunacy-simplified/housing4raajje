@@ -11,7 +11,6 @@
         @section('title')     tab title, e.g. 'Page not found'
         @section('tone')      primary | danger | warning | neutral (colour of the icon and tag)
         @section('code')      the number, e.g. 404
-        @section('eyebrow')   short label above the title
         @section('heading')   the big title
         @section('message')   one or two friendly sentences
         @section('icon')      the inner shapes of the 64x64 icon (the <svg> wrapper is here)
@@ -23,7 +22,6 @@
 <head>
     @include('partials.head')
     <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="{{ asset('css/error-pages.css') }}">
 </head>
 
 <body>
@@ -39,7 +37,6 @@
                     stroke-linecap="round" stroke-linejoin="round">@yield('icon')</svg>
             </div>
 
-            <p class="error-eyebrow">@yield('eyebrow')</p>
             <h1 class="error-title" id="error-title">@yield('heading')</h1>
             <p class="error-message">@yield('message')</p>
             <span class="error-code">Error @yield('code')</span>
@@ -51,7 +48,6 @@
                 @show
             </div>
 
-            <p class="error-foot">Need a hand? Contact your branch or an administrator.</p>
         </section>
     </main>
 </body>

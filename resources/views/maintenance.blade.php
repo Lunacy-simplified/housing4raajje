@@ -4,14 +4,10 @@
 @section('title', 'Maintenance')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Maintenance</h1>
-        </div>
-    </div>
+    <x-page-header title="Maintenance" />
 
     <div class="layout-split">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -48,27 +44,24 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
 
         @if ($properties->isNotEmpty())
-            <form method="POST" action="{{ route('maintenance.store') }}" enctype="multipart/form-data" class="card">
+            <x-card as="form" method="POST" :action="route('maintenance.store')" enctype="multipart/form-data" title="Report a problem">
                 @csrf
-                <div class="card-header">
-                    <h2 class="card-title">Report a problem</h2>
-                </div>
-                <div class="card-body stack">
+                <div class="stack">
                     <x-select name="property_id" label="Property" :options="$properties" required />
                     <x-select name="category" label="Type of problem" placeholder="Choose" required
                         :options="['plumbing' => 'Plumbing', 'electrical' => 'Electrical', 'appliance' => 'Appliance', 'structural' => 'Structural', 'other' => 'Other']" />
                     <x-select name="priority" label="How urgent" value="medium" required
                         :options="['low' => 'Low', 'medium' => 'Medium', 'high' => 'High', 'urgent' => 'Urgent']" />
                     <x-textarea name="description" label="What is wrong?" maxlength="2000" required />
-                    <x-field name="photo" label="Photo (optional)" type="file" accept="image/*" hint="A picture helps the branch send the right person. Up to 4 MB." />
+                    <x-field name="photo" label="Photo (optional)" type="file" accept="image/*" hint="Up to 4 MB." />
                 </div>
-                <div class="form-footer">
+                <x-slot:footer>
                     <button type="submit" class="btn btn-primary">Send request</button>
-                </div>
-            </form>
+                </x-slot:footer>
+            </x-card>
         @endif
     </div>
 @endsection

@@ -4,14 +4,10 @@
 @section('title', 'Applications')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Applications</h1>
-        </div>
-    </div>
+    <x-page-header title="Applications" />
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -21,7 +17,7 @@
                             <th scope="col">Lease length</th>
                             <th scope="col">Start date</th>
                             <th scope="col">Status</th>
-                            <th scope="col" class="cell-end">Actions</th>
+                            <th scope="col" class="cell-end"><span class="visually-hidden">Actions</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -54,12 +50,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="empty-state">No applications yet. Apply from a property's page.</td>
+                                <td colspan="6" class="empty-state">No applications yet.</td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
     </div>
 @endsection

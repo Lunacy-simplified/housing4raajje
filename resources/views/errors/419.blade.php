@@ -4,7 +4,6 @@
 @section('title', 'Page expired')
 @section('tone', 'warning')
 @section('code', '419')
-@section('eyebrow', 'Page expired')
 @section('heading', 'That page went stale.')
 @section('message', 'For your security, forms expire after a while. Go back, refresh the page and try again.')
 

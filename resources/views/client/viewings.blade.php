@@ -4,23 +4,18 @@
 @section('title', 'Viewings')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Viewings</h1>
-        </div>
-    </div>
+    <x-page-header title="Viewings" />
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
                         <tr>
                             <th scope="col">Property</th>
-                            <th scope="col">Requested</th>
                             <th scope="col">Booked for</th>
                             <th scope="col">Status</th>
-                            <th scope="col" class="cell-end">Actions</th>
+                            <th scope="col" class="cell-end"><span class="visually-hidden">Actions</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -30,7 +25,6 @@
                                     <a href="{{ route('client.properties.show', $viewing->property) }}"><b>{{ $viewing->property->house_name }}</b></a>
                                     <small>{{ $viewing->property->district->name }}</small>
                                 </td>
-                                <td>{{ $viewing->requested_at->format('j M Y') }}</td>
                                 <td>{{ $viewing->scheduled_for?->format('j M Y, g:i a') ?? '—' }}</td>
                                 <td><x-pill :status="$viewing->status" /></td>
                                 <td class="cell-end">
@@ -45,12 +39,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="empty-state">No viewings yet. Request one from a property's page.</td>
+                                <td colspan="4" class="empty-state">No viewings yet.</td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
     </div>
 @endsection

@@ -4,18 +4,13 @@
 @section('title', 'Notifications')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Notifications</h1>
-        </div>
-    </div>
+    <x-page-header title="Notifications" />
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <div class="item-list">
                 @forelse ($notifications as $notification)
                     <div class="item-list-row">
-                        <span class="unread-dot @if ($notification->read_at) is-read @endif"></span>
                         <div class="item-list-body">
                             <b>{{ $notification->data['title'] }}</b>
                             @if (! $notification->read_at)
@@ -29,9 +24,9 @@
                         @endif
                     </div>
                 @empty
-                    <div class="empty-state">Nothing yet.</div>
+                    <x-empty>Nothing yet.</x-empty>
                 @endforelse
             </div>
-        </section>
+        </x-card>
     </div>
 @endsection

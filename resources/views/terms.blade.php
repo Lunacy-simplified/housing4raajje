@@ -16,7 +16,6 @@
 
         <main class="document-page">
             <h2>Terms and conditions</h2>
-            <p class="text-muted">Housing 4 Raajje (H4R) connects property owners and people looking for a home through our branch offices.</p>
 
             <h3>Your account</h3>
             <p>Give your real name, phone number and ID number. Keep your password to yourself: signing a lease with it counts as your signature. We can switch off an account that is used to mislead others.</p>

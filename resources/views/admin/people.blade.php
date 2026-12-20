@@ -4,15 +4,10 @@
 @section('title', 'Owners and clients')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Owners and clients</h1>
-            <p class="page-subtitle">{{ $people->total() }} {{ Str::plural('account', $people->total()) }} found. A switched-off account can't sign in.</p>
-        </div>
-    </div>
+    <x-page-header title="Owners and clients" />
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <form method="GET" action="{{ route('admin.people.index') }}" class="filter-bar">
                 <label class="visually-hidden" for="role">Type</label>
                 <select name="role" id="role" class="form-control form-select">
@@ -22,7 +17,7 @@
                 </select>
                 <label class="visually-hidden" for="q">Name, email or phone</label>
                 <input name="q" id="q" class="form-control grow" value="{{ request('q') }}" placeholder="Name, email or phone">
-                <button type="submit" class="btn btn-sm">Search</button>
+                <x-search-button />
                 <a href="{{ route('admin.people.index') }}" class="text-link filter-bar-end">Clear</a>
             </form>
 
@@ -33,7 +28,6 @@
                             <th scope="col">Name</th>
                             <th scope="col">Type</th>
                             <th scope="col">Properties or leases</th>
-                            <th scope="col">Status</th>
                             <th scope="col">Last sign-in</th>
                             <th scope="col" class="cell-end"><span class="visually-hidden">Actions</span></th>
                         </tr>
@@ -41,20 +35,13 @@
                     <tbody>
                         @forelse ($people as $person)
                             <tr>
-                                <td><b>{{ $person->name }}</b><small>{{ $person->email }} · {{ $person->phone }}</small></td>
+                                <td><b>{{ $person->name }}</b>@unless ($person->is_active) <span class="badge badge-neutral">Switched off</span>@endunless<small>{{ $person->email }} · {{ $person->phone }}</small></td>
                                 <td>{{ $person->role->name }}</td>
                                 <td>
                                     @if ($person->hasRole('owner'))
                                         {{ $person->owned_properties_count }} {{ Str::plural('property', $person->owned_properties_count) }}
                                     @else
                                         {{ $person->client_leases_count }} {{ Str::plural('lease', $person->client_leases_count) }}
-                                    @endif
-                                </td>
-                                <td>
-                                    @if ($person->is_active)
-                                        <span class="badge badge-success">Active</span>
-                                    @else
-                                        <span class="badge badge-neutral">Switched off</span>
                                     @endif
                                 </td>
                                 <td class="text-muted">{{ $person->last_login_at?->diffForHumans() ?? 'Never' }}</td>
@@ -68,13 +55,13 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="empty-state">Nobody matches.</td>
+                                <td colspan="5" class="empty-state">Nobody matches.</td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
 
         {{ $people->links('pagination::bootstrap-4') }}
     </div>

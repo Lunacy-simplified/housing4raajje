@@ -7,51 +7,40 @@
 @section('title', $property->reference)
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <a class="page-back" href="{{ route('staff.properties.index') }}">Properties</a>
-            <h1 class="page-title">{{ $property->house_name }}</h1>
-            <div class="page-tags">
+    <x-page-header :title="$property->house_name" :back="route('staff.properties.index')" back-label="Properties">
+        @if ($property->verifiedBy)
+            <p class="page-subtitle">Approved by {{ $property->verifiedBy->name }} on {{ $property->verified_at->format('j M Y') }}</p>
+        @endif
+        <x-slot:tags>
+            @if ($property->verification_status !== 'approved' || ! $property->availability_status)
                 <x-pill :status="$property->verification_status" />
-                @if ($property->availability_status)
-                    <x-pill :status="$property->availability_status" />
-                @endif
-            </div>
-            @if ($property->verifiedBy)
-                <p class="page-subtitle">Approved by {{ $property->verifiedBy->name }} on {{ $property->verified_at->format('j M Y') }}</p>
+            @else
+                <x-pill :status="$property->availability_status" />
             @endif
-        </div>
-    </div>
+        </x-slot:tags>
+    </x-page-header>
 
     <div class="layout-split">
         <div class="stack">
-            <section class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Details</h2>
-                </div>
-                <div class="card-body">
-                    @include('partials.property-facts')
-                </div>
-            </section>
+            <x-card title="Details">
+                @include('partials.property-facts')
+            </x-card>
 
             @if ($property->photos->isNotEmpty())
                 <div class="thumb-grid">
                     @foreach ($property->photos as $photo)
-                        <img class="photo-placeholder" src="{{ route('photos.show', $photo) }}" alt="Photo of {{ $property->house_name }}">
+                        <img class="photo-placeholder" src="{{ route('photos.show', $photo) }}" alt="Photo of {{ $property->house_name }}" loading="lazy">
                     @endforeach
                 </div>
             @endif
 
             @if ($property->verification_status === 'approved')
-                <section class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">Matching clients</h2>
-                    </div>
+                <x-card title="Matching clients" flush>
                     <div class="table-scroll">
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th scope="col">Matching client</th>
+                                    <th scope="col">Client</th>
                                     <th scope="col">Phone</th>
                                     <th scope="col">Maximum rent</th>
                                     <th scope="col">Rooms wanted</th>
@@ -62,54 +51,46 @@
                                     <tr>
                                         <td><b>{{ $client->name }}</b><small>{{ $client->email }}</small></td>
                                         <td>{{ $client->phone }}</td>
-                                        <td>MVR {{ number_format($client->clientProfile->max_monthly_rent, 2) }}</td>
+                                        <td class="nowrap">MVR {{ number_format($client->clientProfile->max_monthly_rent, 2) }}</td>
                                         <td>{{ $client->clientProfile->preferred_rooms ?? 'Any' }}</td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4" class="empty-state">No client's budget and preferred location match this property yet.</td>
+                                        <td colspan="4" class="empty-state">No matching clients yet.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
                         </table>
                     </div>
-                </section>
+                </x-card>
             @endif
         </div>
 
         <div class="stack">
-            <section class="card">
-                <div class="card-header">
-                    <h2 class="card-title">Owner</h2>
-                </div>
-                <div class="card-body">
-                    <dl class="detail-list">
-                        <dt>Name</dt>
-                        <dd>{{ $property->owner->name }}</dd>
-                        <dt>Phone</dt>
-                        <dd>{{ $property->owner->phone }} {{ $property->owner->hasVerifiedPhone() ? '(verified)' : '(not verified)' }}</dd>
-                        <dt>ID or passport</dt>
-                        <dd class="text-mono">{{ $property->owner->ownerProfile->national_id_or_passport }}</dd>
-                    </dl>
-                </div>
-            </section>
+            <x-card title="Owner">
+                <dl class="detail-list">
+                    <dt>Name</dt>
+                    <dd>{{ $property->owner->name }}</dd>
+                    <dt>Phone</dt>
+                    <dd>{{ $property->owner->phone }} {{ $property->owner->hasVerifiedPhone() ? '(verified)' : '(not verified)' }}</dd>
+                    <dt>ID or passport</dt>
+                    <dd class="text-mono">{{ $property->owner->ownerProfile->national_id_or_passport }}</dd>
+                </dl>
+            </x-card>
 
             @if ($property->verification_status === 'pending' && auth()->user()->hasRole('property_specialist', 'branch_manager'))
-                <form method="POST" action="{{ route('staff.properties.decide', $property) }}" class="card">
+                <x-card as="form" method="POST" :action="route('staff.properties.decide', $property)" title="Decision">
                     @csrf
                     @method('PATCH')
-                    <div class="card-header">
-                        <h2 class="card-title">Decision</h2>
-                    </div>
-                    <div class="card-body stack">
+                    <div class="stack">
                         <x-select name="decision" label="Outcome" placeholder="Choose" required
                             :options="['approved' => 'Approve and publish', 'changes_requested' => 'Send back for changes', 'rejected' => 'Reject']" />
                         <x-textarea name="note" label="Note to the owner" hint="Needed unless you approve." maxlength="1000" />
                     </div>
-                    <div class="form-footer">
+                    <x-slot:footer>
                         <button type="submit" class="btn btn-primary">Save decision</button>
-                    </div>
-                </form>
+                    </x-slot:footer>
+                </x-card>
             @endif
         </div>
     </div>

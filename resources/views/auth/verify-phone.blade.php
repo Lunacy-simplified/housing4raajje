@@ -13,22 +13,20 @@
 
     <div>
         <h1 class="page-title">Verify your phone</h1>
-        <p class="page-subtitle">Optional. For owners, your number only shows on your listings once it's verified.</p>
+        <p class="page-subtitle">Optional. Owners' numbers show on listings once verified.</p>
     </div>
 
-    <div class="card">
+    <x-card flush>
         <div class="item-list-row is-centered">
             <div class="item-list-body">
                 <span class="form-hint">Phone number</span>
                 <b class="text-mono">{{ $user->phone ?? 'Not set' }}</b>
             </div>
             @if ($user->hasVerifiedPhone())
-                <span class="badge badge-success">Phone verified ✓</span>
-            @else
-                <span class="badge badge-warning">Not verified</span>
+                <span class="badge badge-success">Verified</span>
             @endif
         </div>
-    </div>
+    </x-card>
 
     @include('partials.status')
 
@@ -36,10 +34,8 @@
         {{-- Sending an SMS takes a moment: the button is disabled after the first click so it can't be sent twice. --}}
         <form method="POST" action="{{ route('phone.verification.send') }}" class="mt" onsubmit="this.querySelector('button').disabled = true">
             @csrf
-            <span class="form-hint">We'll text a 6-digit code to this number. It expires in 10 minutes.</span>
-            <div class="mt">
-                <button type="submit" class="btn">Send code</button>
-            </div>
+            <button type="submit" class="btn btn-block">Text me a code</button>
+            <p class="form-hint">The code expires in 10 minutes.</p>
         </form>
 
         <form method="POST" action="{{ route('phone.verification.verify') }}" class="mt">
@@ -50,7 +46,7 @@
                 <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required
                     placeholder="000000"
                     class="form-control is-code @error('code') is-invalid @enderror" aria-describedby="code-hint @error('code') code-error @enderror" @error('code') aria-invalid="true" @enderror>
-                <span id="code-hint" class="form-hint">After 5 wrong tries, ask for a new code. Up to 5 codes a day.</span>
+                <span id="code-hint" class="form-hint">Up to 5 codes a day.</span>
                 @error('code')
                     <span id="code-error" class="form-error" role="alert">{{ $message }}</span>
                 @enderror

@@ -1,18 +1,31 @@
 /*
  * Housing 4 Raajje (H4R): the only script in the app. Every page still works without it:
  * the menu stays open, tables scroll sideways and the Print button stays hidden.
- * The matching styles are in the "Small screens" part of css/redesign.css.
+ * The matching styles are in the "Small screens" part of css/h4r.css.
  */
 
 document.documentElement.classList.add('js');
 
 // 1. Menu button: shows and hides the main menu on screens narrower than 900px.
+//    Escape or a tap outside the menu closes it again.
 const button = document.querySelector('.menu-btn');
 const menu = document.getElementById('menu');
 if (button && menu) {
-    button.addEventListener('click', () => {
-        const open = menu.classList.toggle('is-open');
+    const setOpen = (open) => {
+        menu.classList.toggle('is-open', open);
         button.setAttribute('aria-expanded', open);
+    };
+    button.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+            setOpen(false);
+            button.focus();
+        }
+    });
+    document.addEventListener('click', (event) => {
+        if (menu.classList.contains('is-open') && !menu.contains(event.target) && !button.contains(event.target)) {
+            setOpen(false);
+        }
     });
 }
 

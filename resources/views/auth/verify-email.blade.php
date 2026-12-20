@@ -10,19 +10,17 @@
 @section('content')
     <div>
         <h1 class="page-title">Please verify your email to continue</h1>
-        <p class="page-subtitle">We sent a link to <b>{{ auth()->user()->email }}</b>. Open the email and select the link. It can take a minute to arrive; check your spam folder too.</p>
+        <p class="page-subtitle">We sent a link to <b>{{ auth()->user()->email }}</b>. Check your spam folder if it doesn't arrive.</p>
     </div>
 
     @include('partials.status')
 
     @if ($errors->any())
-        <div class="alert alert-danger" role="alert">
-            <span>
-                @foreach ($errors->all() as $error)
-                    {{ $error }}<br>
-                @endforeach
-            </span>
-        </div>
+        <x-alert tone="danger">
+            @foreach ($errors->all() as $error)
+                {{ $error }}<br>
+            @endforeach
+        </x-alert>
     @endif
 
     <form method="POST" action="{{ route('verification.send') }}">

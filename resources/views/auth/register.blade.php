@@ -17,10 +17,8 @@
 
     @if ($type === 'owner')
         <h1 class="page-title mt">Create an owner account</h1>
-        <p class="page-subtitle">List your apartments and track rent in one place.</p>
     @else
         <h1 class="page-title mt">Create a client account</h1>
-        <p class="page-subtitle">Search homes, book viewings and sign your lease online.</p>
     @endif
 
     <form method="POST" action="{{ route('register', $type) }}">
@@ -51,7 +49,7 @@
                 <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" required inputmode="numeric" autocomplete="tel-national"
                     class="form-control @error('phone') is-invalid @enderror" aria-describedby="phone-hint @error('phone') phone-error @enderror" @error('phone') aria-invalid="true" @enderror>
             </div>
-            <span id="phone-hint" class="form-hint">7 digits, starting with 7 or 9 (for example 7771234)</span>
+            <span id="phone-hint" class="form-hint">7 digits, starting with 7 or 9</span>
             @error('phone')
                 <span id="phone-error" class="form-error" role="alert">{{ $message }}</span>
             @enderror

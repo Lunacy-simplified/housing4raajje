@@ -39,7 +39,7 @@ class VisibilityTest extends TestCase
             ->assertSee('Properties to check')->assertSee('<span class="nav-count" aria-label="1 waiting">1</span>', false);
 
         $this->actingAs($reception)->get(route('staff.dashboard'))
-            ->assertDontSee('Properties to check')->assertDontSee('Applications to review')->assertSee('Viewings to book');
+            ->assertDontSee('Properties to check')->assertDontSee('Applications to review')->assertSee('Nothing waiting');
     }
 
     public function test_new_owners_and_clients_are_told_what_to_do_first(): void

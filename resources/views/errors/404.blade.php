@@ -4,7 +4,6 @@
 @section('title', 'Page not found')
 @section('tone', 'primary')
 @section('code', '404')
-@section('eyebrow', 'Page not found')
 @section('heading', 'Well, this is awkward.')
 @section('message', "We looked behind the sofa and under the paperwork. This page isn't here. It may have moved, or the link may be wrong.")
 

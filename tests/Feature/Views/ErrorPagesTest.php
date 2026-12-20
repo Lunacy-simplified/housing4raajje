@@ -19,14 +19,12 @@ class ErrorPagesTest extends TestCase
 
     protected $seed = true;
 
-    /** Every error page uses the Slate stylesheets, the logo and a way home. */
+    /** Every error page uses the stylesheet, the logo and a way home. */
     private function assertSlateErrorPage($response, string $code): void
     {
-        $response->assertSee(asset('css/redesign.css'), false);
-        $response->assertSee(asset('css/error-pages.css'), false);
+        $response->assertSee(asset('css/h4r.css'), false);
         $response->assertSee('aria-label="H4R home"', false);
         $response->assertSee("Error {$code}");
-        $response->assertSee('Need a hand? Contact your branch or an administrator.');
     }
 
     public function test_unknown_address_shows_the_404_page(): void
@@ -80,7 +78,7 @@ class ErrorPagesTest extends TestCase
             $view->assertSee("Error {$code}");
             $view->assertSee($heading);
             $view->assertSee($tone, false);
-            $view->assertSee(asset('css/error-pages.css'), false);
+            $view->assertSee(asset('css/h4r.css'), false);
         }
     }
 
