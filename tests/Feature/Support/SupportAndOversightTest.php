@@ -10,7 +10,10 @@ use App\Models\MessageThread;
 use App\Models\StaffCompensation;
 use App\Models\SupportTicket;
 use App\Models\SystemParameter;
+use App\Notifications\Notice;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Tests\Concerns\BuildsRecords;
 use Tests\TestCase;
 
@@ -72,6 +75,19 @@ class SupportAndOversightTest extends TestCase
         $this->actingAs($this->client())->get(route('messages.show', $thread))->assertNotFound();
         $this->actingAs($this->staff('receptionist', 'HLM'))->get(route('messages.show', $thread))->assertNotFound();
         $this->assertSame(2, $thread->messages()->count());
+    }
+
+    public function test_a_notice_shows_in_app_at_once_and_queues_its_email(): void
+    {
+        config(['queue.default' => 'database']);
+        Mail::fake();
+        $client = $this->client();
+
+        Notice::to($client, 'Viewing booked', 'Tomorrow at 10.');
+
+        $this->assertSame(1, $client->notifications()->count());   // the bell needs no worker
+        $this->assertSame(1, DB::table('jobs')->count());          // the email waits for the worker
+        Mail::assertNothingOutgoing();
     }
 
     public function test_receptionist_logs_an_inquiry_and_routes_it_to_a_specialist(): void

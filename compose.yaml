@@ -10,6 +10,17 @@ services:
             db:
                 condition: service_healthy
 
+    # Sends queued emails (Notice). Restart it after changing PHP code: workers keep the old code loaded.
+    queue:
+        build: .
+        command: php artisan queue:work --tries=3 --max-time=3600
+        restart: unless-stopped
+        volumes:
+            - .:/var/www/html
+        depends_on:
+            db:
+                condition: service_healthy
+
     mailpit:
         image: axllent/mailpit
         ports:
