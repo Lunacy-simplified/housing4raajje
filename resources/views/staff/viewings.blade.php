@@ -9,11 +9,7 @@
 @section('content')
     @php($logs = auth()->user()->hasRole('property_specialist', 'branch_manager'))
 
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Viewings</h1>
-        </div>
-    </div>
+    <x-page-header title="Viewings" />
 
     <nav class="segmented" aria-label="Which viewings">
         <a class="segmented-item @if ($open) is-active @endif" href="{{ route('staff.viewings.index') }}">Open</a>
@@ -23,7 +19,7 @@
     @include('partials.errors')
 
     <div class="stack mt">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -53,20 +49,22 @@
                                 <td><x-pill :status="$viewing->status" /></td>
                                 <td>
                                     @if ($open)
-                                        <details>
-                                            <summary class="text-link text-link-sm">{{ $viewing->scheduled_for ? 'Rebook' : 'Book a time' }}</summary>
-                                            <form method="POST" action="{{ route('staff.viewings.schedule', $viewing) }}" class="inline-actions mt">
+                                        <div class="row-actions">
+                                        <x-action-panel :id="'book-'.$viewing->id" :label="$viewing->scheduled_for ? 'Rebook' : 'Book a time'" :button="$logs ? 'text-link text-link-sm' : 'btn btn-sm'">
+                                            <form method="POST" action="{{ route('staff.viewings.schedule', $viewing) }}">
                                                 @csrf
                                                 @method('PATCH')
-                                                <input type="datetime-local" name="scheduled_for" class="form-control" aria-label="Date and time"
+                                                <label class="form-label" for="when-{{ $viewing->id }}">Date and time</label>
+                                                <input type="datetime-local" id="when-{{ $viewing->id }}" name="scheduled_for" class="form-control" aria-label="Date and time"
                                                     value="{{ $viewing->scheduled_for?->format('Y-m-d\TH:i') }}" required>
-                                                <button type="submit" class="btn btn-sm">{{ $viewing->scheduled_for ? 'Rebook' : 'Book' }}</button>
+                                                <div class="panel-actions">
+                                                    <button type="submit" class="btn btn-sm btn-primary">{{ $viewing->scheduled_for ? 'Rebook' : 'Book' }}</button>
+                                                </div>
                                             </form>
-                                        </details>
+                                        </x-action-panel>
                                         @if ($logs)
-                                            <details class="mt">
-                                                <summary class="text-link text-link-sm">Record outcome</summary>
-                                                <form method="POST" action="{{ route('staff.viewings.log', $viewing) }}" class="stack-sm mt outcome-form">
+                                            <x-action-panel :id="'outcome-'.$viewing->id" label="Record outcome">
+                                                <form method="POST" action="{{ route('staff.viewings.log', $viewing) }}" class="stack-sm">
                                                     @csrf
                                                     @method('PATCH')
                                                     @php($outcomes = $viewing->outcomes())
@@ -90,10 +88,13 @@
                                                         <p class="form-hint">Completed and no show open after the booked time.</p>
                                                         <input name="staff_note" class="form-control" placeholder="Reason (the client sees this)" aria-label="Reason" maxlength="1000">
                                                     @endif
-                                                    <button type="submit" class="btn btn-sm">Save outcome</button>
+                                                    <div class="panel-actions">
+                                                        <button type="submit" class="btn btn-sm btn-primary">Save outcome</button>
+                                                    </div>
                                                 </form>
-                                            </details>
+                                            </x-action-panel>
                                         @endif
+                                        </div>
                                     @else
                                         {{ $viewing->feedbackCategory?->label ?? '—' }}
                                         <small>{{ $viewing->staff_note }} @if ($viewing->loggedBy) · logged by {{ $viewing->loggedBy->name }} @endif</small>
@@ -108,7 +109,7 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
 
         {{ $viewings->links('pagination::bootstrap-4') }}
     </div>

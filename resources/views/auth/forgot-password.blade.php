@@ -8,10 +8,7 @@
 @section('title', 'Forgot Password')
 
 @section('content')
-    <div>
-        <h1 class="page-title">Forgot your password?</h1>
-        <p class="page-subtitle">Enter your email. If it's registered, we'll send you a link to choose a new password.</p>
-    </div>
+    <h1 class="page-title">Forgot your password?</h1>
 
     @include('partials.status')
 
@@ -30,6 +27,5 @@
         <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
     </form>
 
-    <p class="form-hint mt">The link works once and expires after 15 minutes.</p>
     <p class="form-hint mt"><a class="text-link" href="{{ route('login') }}">Back to sign in</a></p>
 @endsection

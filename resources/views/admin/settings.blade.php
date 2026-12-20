@@ -4,16 +4,12 @@
 @section('title', 'Settings')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Settings</h1>
-        </div>
-    </div>
+    <x-page-header title="Settings" />
 
     @include('partials.errors')
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -42,6 +38,6 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
     </div>
 @endsection

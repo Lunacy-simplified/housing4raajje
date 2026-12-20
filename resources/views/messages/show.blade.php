@@ -4,15 +4,11 @@
 @section('title', $thread->subject)
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <a class="page-back" href="{{ route('messages.index') }}">Messages</a>
-            <h1 class="page-title">{{ $thread->subject }}</h1>
-            @if ($thread->property)
-                <p class="page-subtitle">About {{ $thread->property->house_name }} <span class="text-mono">{{ $thread->property->reference }}</span></p>
-            @endif
-        </div>
-    </div>
+    <x-page-header :title="$thread->subject" :back="route('messages.index')" back-label="Messages">
+        @if ($thread->property)
+            <p class="page-subtitle">About {{ $thread->property->house_name }} <span class="text-mono">{{ $thread->property->reference }}</span></p>
+        @endif
+    </x-page-header>
 
     <section class="card card-medium">
         <div class="chat">
@@ -25,10 +21,6 @@
                     {{ $message->body }}
                 </div>
             @endforeach
-        </div>
-
-        <div class="card-header">
-            <h2 class="card-title">Reply</h2>
         </div>
 
         <form method="POST" action="{{ route('messages.reply', $thread) }}" class="card-body">

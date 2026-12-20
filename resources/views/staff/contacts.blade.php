@@ -4,19 +4,14 @@
 @section('title', 'Contacts')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Contacts</h1>
-            <p class="page-subtitle">Search owners and clients by name, email or phone.</p>
-        </div>
-    </div>
+    <x-page-header title="Contacts" />
 
     <div class="stack">
         <form method="GET" action="{{ route('staff.contacts.index') }}" class="card">
             <div class="filter-bar">
                 <x-field name="q" label="Search" :value="$search" required />
                 <div class="filter-bar-end">
-                    <button type="submit" class="btn btn-sm">Search</button>
+                    <x-search-button />
                 </div>
             </div>
         </form>
@@ -24,7 +19,7 @@
         @include('partials.errors')
 
         @if ($search !== '')
-            <section class="card">
+            <x-card flush>
                 <div class="table-scroll">
                     <table class="data-table">
                         <thead>
@@ -55,7 +50,7 @@
                         </tbody>
                     </table>
                 </div>
-            </section>
+            </x-card>
         @endif
     </div>
 @endsection

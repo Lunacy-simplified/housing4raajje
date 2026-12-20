@@ -112,6 +112,18 @@ The front end follows Apple's Human Interface Guidelines with a minimal feature 
 different stages, viewings with feedback, an application, an active lease with payments and a payout, a maintenance
 request, an inquiry and a conversation. All six demo accounts are marked as verified so nothing is blocked.
 
+To see the screens with a realistic amount of data, add more on top (local only):
+
+```bash
+docker compose exec app php artisan h4r:demo-volume                    # 60 properties, owners, clients, leases, payments...
+docker compose exec app php artisan h4r:demo-volume --properties=150 --photos=6
+docker compose exec app php artisan h4r:demo-volume --backfill-photos  # photos for properties that have none
+```
+
+Photos are openly licensed pictures from Wikimedia Commons, taken from categories of staged and empty rooms. They are downloaded once (slowly, as
+Wikimedia asks) into `storage/app/private/demo-photo-cache` and reused. New accounts end in `@volume.h4r.local` and
+use the password `DemoVolume123!`.
+
 ### Daily job
 
 Lease expiry and renewal reminders run once a day:

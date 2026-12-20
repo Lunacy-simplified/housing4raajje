@@ -13,23 +13,19 @@
                 @include('partials.logo-mark')
             </a>
             <div class="topbar-right">
-                <a href="{{ route('register', 'owner') }}" class="text-link">List your property</a>
                 <a href="{{ route('login') }}" class="btn btn-sm">Sign in</a>
                 <a href="{{ route('register', 'client') }}" class="btn btn-sm btn-primary">Create an account</a>
             </div>
         </header>
 
-        <main class="page-container">
-            <div class="page-header">
-                <div>
-                    <h1 class="page-title">Find a home in the Maldives</h1>
-                    <p class="page-subtitle">
-                        {{ $properties->total() }} {{ Str::plural('home', $properties->total()) }} checked by our branch staff and ready to rent.
-                        Sign in to book a viewing or apply.
-                    </p>
-                </div>
+        <section class="hero">
+            <div class="hero-inner">
+                <h1 class="page-title">Find a home, book a viewing, sign your lease</h1>
+                <p class="page-subtitle">Pay rent and report repairs here too. Own a property? <a class="text-link" href="{{ route('register', 'owner') }}">List it</a> and track your earnings.</p>
             </div>
+        </section>
 
+        <main class="page-container">
             <div class="stack">
                 @include('partials.property-search', ['action' => 'home'])
             </div>

@@ -4,14 +4,10 @@
 @section('title', 'Leases')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Leases</h1>
-        </div>
-    </div>
+    <x-page-header title="Leases" />
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -21,7 +17,7 @@
                             <th scope="col">Runs</th>
                             <th scope="col" class="cell-end">Monthly rent (MVR)</th>
                             <th scope="col">Status</th>
-                            <th scope="col" class="cell-end">Actions</th>
+                            <th scope="col" class="cell-end"><span class="visually-hidden">Actions</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -46,6 +42,6 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
     </div>
 @endsection

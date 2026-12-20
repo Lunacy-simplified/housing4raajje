@@ -21,20 +21,21 @@
         @if ($user->hasRole('branch_manager'))
             @include('partials.nav-link', ['route' => 'manager.dashboard', 'label' => 'Branch report'])
             @include('partials.nav-link', ['route' => 'manager.staff.index', 'label' => 'Branch staff', 'match' => 'manager.staff.*'])
-            @include('partials.nav-link', ['route' => 'manager.escalations.index', 'count' => $queues['escalations'] ?? 0, 'label' => 'Escalations', 'match' => 'manager.escalations.*'])
+            @include('partials.nav-link', ['route' => 'manager.escalations.index', 'navBadge' => $queues['escalations'] ?? 0, 'label' => 'Escalations', 'match' => 'manager.escalations.*'])
         @else
             @include('partials.nav-link', ['route' => 'staff.dashboard', 'label' => 'Dashboard'])
         @endif
         <span class="sidebar-group-label">Work</span>
-        @include('partials.nav-link', ['route' => 'staff.properties.index', 'count' => $queues['properties'] ?? 0, 'label' => 'Properties', 'match' => 'staff.properties.*'])
-        @include('partials.nav-link', ['route' => 'staff.applications.index', 'count' => $queues['applications'] ?? 0, 'label' => 'Applications', 'match' => 'staff.applications.*'])
-        @include('partials.nav-link', ['route' => 'staff.viewings.index', 'count' => $queues['viewings'] ?? 0, 'label' => 'Viewings', 'match' => 'staff.viewings.*'])
-        @include('partials.nav-link', ['route' => 'staff.leases.index', 'count' => $queues['leases'] ?? 0, 'label' => 'Leases', 'match' => 'staff.leases.*'])
-        @include('partials.nav-link', ['route' => 'staff.maintenance.index', 'count' => $queues['maintenance'] ?? 0, 'label' => 'Maintenance', 'match' => 'staff.maintenance.*'])
+        @include('partials.nav-link', ['route' => 'staff.properties.index', 'navBadge' => $queues['properties'] ?? 0, 'label' => 'Properties', 'match' => 'staff.properties.*'])
+        @include('partials.nav-link', ['route' => 'staff.applications.index', 'navBadge' => $queues['applications'] ?? 0, 'label' => 'Applications', 'match' => 'staff.applications.*'])
+        @include('partials.nav-link', ['route' => 'staff.viewings.index', 'navBadge' => $queues['viewings'] ?? 0, 'label' => 'Viewings', 'match' => 'staff.viewings.*'])
+        @include('partials.nav-link', ['route' => 'staff.leases.index', 'navBadge' => $queues['leases'] ?? 0, 'label' => 'Leases', 'match' => 'staff.leases.*'])
+        @include('partials.nav-link', ['route' => 'staff.maintenance.index', 'navBadge' => $queues['maintenance'] ?? 0, 'label' => 'Maintenance', 'match' => 'staff.maintenance.*'])
         <span class="sidebar-group-label">Front desk</span>
-        @include('partials.nav-link', ['route' => 'staff.inquiries.index', 'count' => $queues['inquiries'] ?? 0, 'label' => 'Inquiries', 'match' => 'staff.inquiries.*'])
-        @include('partials.nav-link', ['route' => 'staff.tickets.index', 'count' => $queues['tickets'] ?? 0, 'label' => 'Support tickets', 'match' => 'staff.tickets.*'])
+        @include('partials.nav-link', ['route' => 'staff.inquiries.index', 'navBadge' => $queues['inquiries'] ?? 0, 'label' => 'Inquiries', 'match' => 'staff.inquiries.*'])
+        @include('partials.nav-link', ['route' => 'staff.tickets.index', 'navBadge' => $queues['tickets'] ?? 0, 'label' => 'Support tickets', 'match' => 'staff.tickets.*'])
         @include('partials.nav-link', ['route' => 'staff.contacts.index', 'label' => 'Contacts', 'match' => 'staff.contacts.*'])
         @include('partials.nav-link', ['route' => 'messages.index', 'label' => 'Messages', 'match' => 'messages.*'])
     @endif
+    @include('partials.logout', ['class' => 'menu-only'])
 </nav>

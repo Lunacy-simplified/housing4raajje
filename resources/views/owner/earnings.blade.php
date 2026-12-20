@@ -4,29 +4,19 @@
 @section('title', 'Earnings')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Earnings</h1>
-            <p class="page-subtitle">Rent collected each month, minus the management fee.</p>
-        </div>
-        <div class="page-actions">
+    <x-page-header title="Earnings">
+        <x-slot:actions>
             <a href="{{ route('owner.earnings.download') }}" class="btn">Download statement (CSV)</a>
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <div class="stat-grid">
-        <div class="stat-card">
-            <span class="stat-label">Paid to you so far (MVR)</span>
-            <b class="stat-value">{{ number_format($payouts->where('status', 'paid')->sum('net_amount'), 2) }}</b>
-        </div>
-        <div class="stat-card">
-            <span class="stat-label">Waiting to be paid (MVR)</span>
-            <b class="stat-value">{{ number_format($payouts->where('status', 'pending')->sum('net_amount'), 2) }}</b>
-        </div>
+        <x-stat label="Paid to you so far (MVR)" :value="number_format($payouts->where('status', 'paid')->sum('net_amount'), 2)" />
+        <x-stat label="Waiting to be paid (MVR)" :value="number_format($payouts->where('status', 'pending')->sum('net_amount'), 2)" />
     </div>
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -51,12 +41,12 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="empty-state">No payouts yet. They appear once rent has been collected.</td>
+                                <td colspan="6" class="empty-state">No payouts yet.</td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
     </div>
 @endsection

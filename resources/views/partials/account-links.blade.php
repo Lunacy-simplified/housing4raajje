@@ -1,7 +1,7 @@
 {{--
-    Notifications bell, avatar and the signed-in user's name in the top bar.
+    Notifications bell and avatar in the top bar.
     The bell links to the notifications page and shows how many are unread.
-    Avatar and name both open the profile.
+    The avatar opens the profile; hovering it shows the user's name.
 --}}
 @php
     $user = auth()->user();
@@ -18,8 +18,7 @@
         <span class="notif-bell-count" aria-hidden="true">{{ $unread > 9 ? '9+' : $unread }}</span>
     @endif
 </a>
-<a class="avatar" href="{{ route('profile.edit') }}" title="Your profile" aria-label="Your profile">{{ $initials }}</a>
-<a class="topbar-user" href="{{ route('profile.edit') }}">{{ $user->name }}</a>
+<a class="avatar" href="{{ route('profile.edit') }}" title="{{ $user->name }}" aria-label="Your profile ({{ $user->name }})">{{ $initials }}</a>
 @unless ($user->hasVerifiedPhone())
     <a class="text-link text-link-sm" href="{{ route('phone.verification.show') }}">Verify phone</a>
 @endunless

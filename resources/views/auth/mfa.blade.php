@@ -10,7 +10,7 @@
 @section('content')
     <div>
         <h1 class="page-title">Enter your sign-in code</h1>
-        <p class="page-subtitle">We've emailed you a 6-digit code. It expires in 10 minutes and works once.</p>
+        <p class="page-subtitle">We emailed you a 6-digit code. It expires in 10 minutes.</p>
     </div>
 
     @include('partials.status')
@@ -35,12 +35,9 @@
         <button type="submit" class="btn btn-primary btn-block mt">Verify</button>
     </form>
 
-    <form method="POST" action="{{ route('mfa.resend') }}" class="mt">
+    <form method="POST" action="{{ route('mfa.resend') }}" class="form-hint mt">
         @csrf
-        <span class="form-hint">Didn't get it? After 5 wrong tries you need a new code.</span>
-        <div class="mt">
-            <button type="submit" class="btn">Send a new code</button>
-        </div>
+        Didn't get it? <button type="submit" class="text-link text-link-sm">Send a new code</button>
     </form>
 
     <p class="form-hint mt"><a class="text-link" href="{{ route('login') }}">Back to sign in</a></p>

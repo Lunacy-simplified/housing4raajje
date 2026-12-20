@@ -4,16 +4,12 @@
 @section('title', 'Maintenance')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Maintenance</h1>
-        </div>
-    </div>
+    <x-page-header title="Maintenance" />
 
     @include('partials.errors')
 
     <div class="stack">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -41,9 +37,9 @@
                                 <td>{{ $request->assignedTo?->name ?? 'Nobody yet' }}@if ($request->staff_note)<small>{{ $request->staff_note }}</small>@endif</td>
                                 <td>
                                     <x-pill :status="$request->status" />
-                                    <details class="mt">
-                                        <summary class="text-link text-link-sm">Update</summary>
-                                        <form method="POST" action="{{ route('staff.maintenance.update', $request) }}" class="stack-sm mt outcome-form">
+                                    <div class="row-actions row-actions-start mt-sm">
+                                    <x-action-panel :id="'update-'.$request->id" label="Update">
+                                        <form method="POST" action="{{ route('staff.maintenance.update', $request) }}" class="stack-sm">
                                             @csrf
                                             @method('PATCH')
                                             <select name="status" class="form-control form-select" aria-label="Status">
@@ -58,10 +54,13 @@
                                                 @endforeach
                                             </select>
                                             <input name="staff_note" class="form-control" placeholder="Note for the reporter, e.g. plumber comes Tuesday" aria-label="Note for the reporter" maxlength="1000">
-                                            <button type="submit" class="btn btn-sm">Save</button>
+                                            <div class="panel-actions">
+                                                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                            </div>
                                         </form>
-                                    </details>
+                                    </x-action-panel>
                                     @include('partials.escalate', ['type' => 'maintenance', 'id' => $request->id])
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -72,7 +71,7 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
 
         {{ $requests->links('pagination::bootstrap-4') }}
     </div>

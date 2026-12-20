@@ -4,12 +4,7 @@
 @section('title', 'Properties')
 
 @section('content')
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Properties</h1>
-            <p class="page-subtitle">Listings in your branch. Check each new one before it goes live.</p>
-        </div>
-    </div>
+    <x-page-header title="Properties" />
 
     <nav class="segmented" aria-label="Review stage">
         @foreach (['pending' => 'To check', 'changes_requested' => 'Sent back', 'approved' => 'Approved', 'rejected' => 'Rejected'] as $value => $label)
@@ -18,7 +13,7 @@
     </nav>
 
     <div class="stack mt">
-        <section class="card">
+        <x-card flush>
             <div class="table-scroll">
                 <table class="data-table">
                     <thead>
@@ -29,7 +24,7 @@
                             <th scope="col">Rooms</th>
                             <th scope="col">Monthly rent</th>
                             <th scope="col">Submitted</th>
-                            <th scope="col" class="cell-end">Actions</th>
+                            <th scope="col" class="cell-end"><span class="visually-hidden">Actions</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -39,7 +34,7 @@
                                 <td>{{ $property->address() }}</td>
                                 <td>{{ $property->owner->name }}</td>
                                 <td>{{ $property->rooms }}</td>
-                                <td>MVR {{ number_format($property->monthly_rent, 2) }}</td>
+                                <td class="nowrap">MVR {{ number_format($property->monthly_rent, 2) }}</td>
                                 <td class="text-muted">{{ $property->submitted_at?->diffForHumans() ?? '—' }}</td>
                                 <td class="cell-end"><a href="{{ route('staff.properties.show', $property) }}" class="btn btn-sm">Open</a></td>
                             </tr>
@@ -51,7 +46,7 @@
                     </tbody>
                 </table>
             </div>
-        </section>
+        </x-card>
 
         {{ $properties->links('pagination::bootstrap-4') }}
     </div>

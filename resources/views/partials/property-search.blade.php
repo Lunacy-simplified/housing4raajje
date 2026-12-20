@@ -10,22 +10,22 @@
         <x-field name="max_rent" label="Maximum rent (MVR)" type="number" min="0" :value="request('max_rent')" />
         <x-select name="sort" label="Sort by" :options="$sorts" :value="request('sort', 'price')" />
         <div class="filter-bar-end page-actions">
-            <button type="submit" class="btn btn-sm">Search</button>
+            <x-search-button />
             <a href="{{ route($action) }}" class="text-link">Clear</a>
         </div>
     </div>
 </form>
 
 @if ($properties->isEmpty())
-    <div class="card">
-        <div class="empty-state">No properties match. Try a higher budget or another location.</div>
-    </div>
+    <x-card flush>
+        <x-empty title="No homes match" />
+    </x-card>
 @else
     <div class="property-grid">
         @foreach ($properties as $property)
             <a class="property-card" href="{{ route('client.properties.show', $property) }}">
                 @if ($photo = $property->photos->first())
-                    <img class="photo-placeholder" src="{{ route('photos.show', $photo) }}" alt="">
+                    <img class="photo-placeholder" src="{{ route('photos.show', $photo) }}" alt="" loading="lazy">
                 @else
                     <div class="photo-placeholder">No photo yet</div>
                 @endif

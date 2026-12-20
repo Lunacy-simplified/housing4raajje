@@ -1,11 +1,13 @@
-{{-- "Escalate to manager" form. Pass $type (lease, application or maintenance) and $id. --}}
-<details class="mt">
-    <summary class="text-link text-link-sm">Escalate to manager</summary>
-    <form method="POST" action="{{ route('staff.escalations.store') }}" class="inline-actions mt">
+{{-- "Escalate to manager" action. Pass $type (lease, application or maintenance) and $id. --}}
+<x-action-panel :id="'escalate-'.$type.'-'.$id" label="Escalate" button="text-link text-link-sm">
+    <form method="POST" action="{{ route('staff.escalations.store') }}">
         @csrf
         <input type="hidden" name="subject_type" value="{{ $type }}">
         <input type="hidden" name="subject_id" value="{{ $id }}">
-        <input name="reason" class="form-control grow" placeholder="Why does the manager need to step in?" aria-label="Reason" required maxlength="1000">
-        <button type="submit" class="btn btn-sm">Escalate</button>
+        <label class="form-label" for="escalate-reason-{{ $type }}-{{ $id }}">Why does the manager need to step in?</label>
+        <textarea id="escalate-reason-{{ $type }}-{{ $id }}" name="reason" class="form-control" rows="3" required maxlength="1000"></textarea>
+        <div class="panel-actions">
+            <button type="submit" class="btn btn-sm btn-primary">Escalate to manager</button>
+        </div>
     </form>
-</details>
+</x-action-panel>

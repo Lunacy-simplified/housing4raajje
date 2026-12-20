@@ -45,7 +45,7 @@ class PageContractTest extends TestCase
     /** Checks the page uses the shared design (layout + stylesheet). */
     private function assertUsesDesign($response): void
     {
-        $response->assertSee(asset('css/redesign.css'), false);
+        $response->assertSee(asset('css/h4r.css'), false);
     }
 
     /** Checks a form posts to the right place and has the security token. */
@@ -229,7 +229,6 @@ class PageContractTest extends TestCase
 
         $this->assertUsesDesign($response);
         $response->assertSee('7781122');
-        $response->assertSee('Not verified');
         $response->assertSee('action="' . route('phone.verification.send') . '"', false);
         $response->assertSee("this.querySelector('button').disabled = true", false);
         $this->assertPostForm($response, route('phone.verification.verify'));
@@ -243,7 +242,7 @@ class PageContractTest extends TestCase
 
         $response = $this->actingAs($client)->get(route('phone.verification.show'))->assertOk();
 
-        $response->assertSee('Phone verified ✓');
+        $response->assertSee('Verified');
         $response->assertDontSee('action="' . route('phone.verification.send') . '"', false);
         $response->assertDontSee('name="code"', false);
         $response->assertSee('href="' . route('client.dashboard') . '"', false);
@@ -292,8 +291,7 @@ class PageContractTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.staff.index'))
             ->assertOk()
-            ->assertSee('class="pagination"', false)
-            ->assertSee('Showing 1 to 20 of 21');
+            ->assertSee('class="pagination"', false);
     }
 
     // ---------------------------------------------------------------
@@ -402,7 +400,8 @@ class PageContractTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk();
 
         $this->assertUsesDesign($response);
-        $response->assertSee('Welcome, Dash Admin');
+        $response->assertSee('<h1 class="page-title">Overview</h1>', false);
+        $response->assertDontSee('Welcome,');
         $response->assertSee('class="sidebar"', false);
         $this->assertPostForm($response, route('logout'));
     }
@@ -428,10 +427,9 @@ class PageContractTest extends TestCase
     {
         $this->get(route('login'))
             ->assertOk()
-            ->assertSee('Welcome back to Housing 4 Raajje.')
             ->assertSee('New to H4R?')
             ->assertSeeInOrder(['Register as a client', 'Register as a property owner'])
-            ->assertSee('Staff accounts are created by an administrator.');
+            ->assertDontSee('Staff accounts are created by an administrator.');
     }
 
     public function test_register_page_puts_the_switch_above_the_heading(): void

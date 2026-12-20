@@ -8,7 +8,6 @@
 @section('title', 'Server error')
 @section('tone', 'danger')
 @section('code', '500')
-@section('eyebrow', 'Server error')
 @section('heading', 'Something broke on our side.')
 @section('message', "It's not you, it's us. The error has been logged. Try again in a moment.")
 

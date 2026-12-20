@@ -4,7 +4,6 @@
 @section('title', 'Too many requests')
 @section('tone', 'warning')
 @section('code', '429')
-@section('eyebrow', 'Too many requests')
 @section('heading', 'Easy there, speedy.')
 @section('message', "That's a lot of tries in a short time. Wait a minute, then try again.")
 
