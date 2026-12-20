@@ -8,7 +8,7 @@
         <div>
             <a class="page-back" href="{{ route('leases.index') }}">Leases</a>
             <h1 class="page-title">{{ $lease->reference }}</h1>
-            <div class="page-tags"><x-pill :status="$lease->status" /></div>
+            <div class="page-tags"><x-pill :status="$lease->status" :label="$lease->statusLabel()" /></div>
         </div>
     </div>
 

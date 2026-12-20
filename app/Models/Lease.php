@@ -33,23 +33,35 @@ class Lease extends Model
         ];
     }
 
-    /** Earliest month, from the first month up to this one, with no rent recorded. Null before the lease starts or when rent is up to date. */
-    public function rentDueMonth(): ?Carbon
+    /** Status in words when the code alone would mislead: an active lease that hasn't begun reads "Starts 1 Jan 2027". */
+    public function statusLabel(): ?string
     {
-        if ($this->status !== 'active' || $this->start_date->isFuture()) {
-            return null;
-        }
+        return $this->status === 'active' && $this->start_date->isFuture() ? 'Starts '.$this->start_date->format('j M Y') : null;
+    }
 
+    /** First month of the lease with no rent recorded, or null when every month is paid. */
+    public function firstUnpaidMonth(): ?Carbon
+    {
         $paid = $this->payments()->where('kind', 'rent')->pluck('period_month')->map->format('Y-m');
-        $last = min(now()->startOfMonth(), $this->end_date->copy()->startOfMonth());
 
-        for ($month = $this->start_date->copy()->startOfMonth(); $month <= $last; $month->addMonth()) {
+        for ($month = $this->start_date->copy()->startOfMonth(); $month <= $this->end_date; $month->addMonth()) {
             if (! $paid->contains($month->format('Y-m'))) {
                 return $month;
             }
         }
 
         return null;
+    }
+
+    /** The unpaid month the client should be paying now; null before the lease starts or when rent is up to date. */
+    public function rentDueMonth(): ?Carbon
+    {
+        if ($this->status !== 'active' || $this->start_date->isFuture()) {
+            return null;
+        }
+        $month = $this->firstUnpaidMonth();
+
+        return $month && $month <= now() ? $month : null;
     }
 
     /** Advance or deposit still to be paid, in MVR. */

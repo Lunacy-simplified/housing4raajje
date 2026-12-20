@@ -8,7 +8,7 @@
         <div>
             <a class="page-back" href="{{ route('staff.leases.index') }}">Leases</a>
             <h1 class="page-title">{{ $lease->reference }}</h1>
-            <div class="page-tags"><x-pill :status="$lease->status" /></div>
+            <div class="page-tags"><x-pill :status="$lease->status" :label="$lease->statusLabel()" /></div>
         </div>
     </div>
 
@@ -26,7 +26,8 @@
                     </div>
                     <div class="card-body stack">
                         <x-select name="kind" label="Payment for" :options="['rent' => 'Rent', 'advance' => 'Advance or deposit']" value="rent" required />
-                        <x-field name="period_month" label="Rent month" type="month" :value="now()->format('Y-m')" hint="Leave as it is for an advance." />
+                        <x-field name="period_month" label="Rent month" type="month" :value="($lease->firstUnpaidMonth() ?? $lease->end_date)->format('Y-m')"
+                            :min="$lease->start_date->format('Y-m')" :max="$lease->end_date->format('Y-m')" hint="The first unpaid month. Ignored for an advance." />
                         <x-field name="amount" label="Amount (MVR)" type="number" min="0.01" step="0.01" :value="$lease->monthly_rent" required />
                         <x-select name="payment_method_id" label="Paid by" :options="$methods" :value="$lease->payment_method_id" required />
                         <x-field name="bank_reference" label="Slip or transaction number" maxlength="60" required />

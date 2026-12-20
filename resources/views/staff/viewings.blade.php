@@ -63,23 +63,30 @@
                                         @if ($logs)
                                             <details class="mt">
                                                 <summary class="text-link text-link-sm">Record outcome</summary>
-                                                <form method="POST" action="{{ route('staff.viewings.log', $viewing) }}" class="inline-actions mt">
+                                                <form method="POST" action="{{ route('staff.viewings.log', $viewing) }}" class="stack-sm mt outcome-form">
                                                     @csrf
                                                     @method('PATCH')
+                                                    @php($outcomes = $viewing->outcomes())
                                                     <select name="status" class="form-control form-select" aria-label="Outcome" required>
                                                         <option value="">Outcome</option>
-                                                        <option value="completed">Completed</option>
-                                                        <option value="no_show">No show</option>
-                                                        <option value="declined">Declined</option>
-                                                        <option value="cancelled">Cancelled</option>
-                                                    </select>
-                                                    <select name="feedback_category_id" class="form-control form-select" aria-label="Main feedback">
-                                                        <option value="">Main feedback</option>
-                                                        @foreach ($categories as $id => $label)
-                                                            <option value="{{ $id }}">{{ $label }}</option>
+                                                        @foreach (['completed' => 'Completed', 'no_show' => 'No show', 'declined' => 'Declined', 'cancelled' => 'Cancelled'] as $value => $label)
+                                                            @if (in_array($value, $outcomes, true))
+                                                                <option value="{{ $value }}">{{ $label }}</option>
+                                                            @endif
                                                         @endforeach
                                                     </select>
-                                                    <input name="staff_note" class="form-control grow" placeholder="What the client said" aria-label="Staff note" maxlength="1000">
+                                                    @if (in_array('completed', $outcomes, true))
+                                                        <select name="feedback_category_id" class="form-control form-select" aria-label="Main feedback">
+                                                            <option value="">Main feedback (if completed)</option>
+                                                            @foreach ($categories as $id => $label)
+                                                                <option value="{{ $id }}">{{ $label }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <textarea name="staff_note" class="form-control" rows="2" placeholder="What the client said" aria-label="Staff note" maxlength="1000"></textarea>
+                                                    @else
+                                                        <p class="form-hint">Completed and no show open after the booked time.</p>
+                                                        <input name="staff_note" class="form-control" placeholder="Reason (the client sees this)" aria-label="Reason" maxlength="1000">
+                                                    @endif
                                                     <button type="submit" class="btn btn-sm">Save outcome</button>
                                                 </form>
                                             </details>

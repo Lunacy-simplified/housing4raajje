@@ -23,6 +23,12 @@ class Viewing extends Model
         ];
     }
 
+    /** Outcomes staff may record now: whether it happened can only be said once the booked time has passed. */
+    public function outcomes(): array
+    {
+        return $this->scheduled_for?->isPast() ? ['completed', 'no_show', 'declined', 'cancelled'] : ['declined', 'cancelled'];
+    }
+
     public function client(): BelongsTo
     {
         return $this->belongsTo(User::class, 'client_user_id');

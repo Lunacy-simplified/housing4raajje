@@ -56,6 +56,18 @@ docker compose up -d --build
 docker compose exec app php artisan migrate:fresh --seed
 ```
 
+Besides the web app, compose starts a `queue` worker (sends notification emails) and a `scheduler` (lease renewal reminders). Both keep old PHP code loaded, so restart them after changing code:
+
+```bash
+docker compose restart queue scheduler
+```
+
+If a page fails with a 500 and nothing is logged, the web server can't write to `storage`. Give it access:
+
+```bash
+docker compose exec app chown -R www-data:www-data storage bootstrap/cache
+```
+
 ---
 
 ### Testing Environment Setup

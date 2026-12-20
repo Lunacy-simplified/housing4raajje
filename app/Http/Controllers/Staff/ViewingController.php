@@ -55,10 +55,13 @@ class ViewingController extends Controller
         $this->open($viewing);
 
         $data = $request->validate([
-            'status' => ['required', Rule::in(['completed', 'no_show', 'declined', 'cancelled'])],
+            'status' => ['required', Rule::in($viewing->outcomes())],
             'feedback_category_id' => ['nullable', 'required_if:status,completed', Rule::exists('feedback_categories', 'id')->where('is_active', true)],
             'staff_note' => ['nullable', 'string', 'max:1000'],
-        ], ['feedback_category_id.required_if' => 'Pick the main feedback reason.']);
+        ], [
+            'status.in' => 'A viewing can be marked completed or no show only after its booked time.',
+            'feedback_category_id.required_if' => 'Pick the main feedback reason.',
+        ]);
 
         $viewing->status = $data['status'];
         $viewing->staff_note = $data['staff_note'] ?? null;
@@ -70,6 +73,10 @@ class ViewingController extends Controller
         }
 
         $viewing->save();
+
+        if (in_array($data['status'], ['declined', 'cancelled'], true)) {
+            Notice::to($viewing->client, "Your viewing at {$viewing->property->reference} was cancelled", $data['staff_note'] ?? 'Ask the branch if you want another time.', route('client.viewings.index'));
+        }
 
         return back()->with('status', 'Viewing outcome saved.');
     }

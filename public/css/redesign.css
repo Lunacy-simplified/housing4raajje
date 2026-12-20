@@ -233,7 +233,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Staff/admin body: sidebar + content */
-.app-shell { display: flex; min-height: 600px; }
+.app-shell { display: flex; min-height: calc(100vh - var(--topbar-height)); }   /* sidebar runs to the bottom of the window */
 
 .sidebar {
   width: var(--sidebar-width);
@@ -493,6 +493,7 @@ a { color: inherit; text-decoration: none; }
 .mt          { margin-top: var(--space-6); }
 .mb          { margin-bottom: var(--space-7); }
 .grow        { flex: 1; min-width: 0; }
+.outcome-form { min-width: 260px; }   /* a viewing outcome form inside a table cell */
 
 /* -----------------------------------------------------------------------------
    9. BADGES (soft tag with coloured left edge; ALWAYS contains a word)
@@ -635,8 +636,13 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 1100px) {
   .property-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.menu-btn { display: none; }   /* phones only, see below */
+
 @media (max-width: 900px) {
   .app-shell { flex-direction: column; min-height: 0; }
+  .js .menu-btn { display: inline-flex; }
+  .js .sidebar:not(.is-open), .js .topnav:not(.is-open) { display: none; }   /* without the script the menu just stays open */
+  .js .topnav.is-open { display: flex; flex-wrap: wrap; height: auto; overflow: visible; }
   .sidebar { width: auto; border-right: 0; border-bottom: 1px solid var(--color-border); padding: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-1); }
   .sidebar-group-label { width: 100%; padding-top: var(--space-4); }
   .main-content { padding: var(--space-9) var(--space-7) var(--space-11); }
@@ -658,6 +664,14 @@ a { color: inherit; text-decoration: none; }
   .document-page { padding: var(--space-11) var(--space-9); }
   .chat-message { max-width: 88%; }
   .inline-actions { flex-wrap: wrap; justify-content: flex-start; }
+
+  /* Tables become one block per row, each cell labelled with its column name (set by h4r.js). */
+  .js .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .js .data-table tr { display: block; padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+  .js .data-table tr:last-child { border-bottom: 0; }
+  .js .data-table td { display: block; border: 0; padding: var(--space-2) var(--space-7); text-align: left; white-space: normal; }
+  .js .data-table td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; font-size: var(--text-xs); color: var(--color-muted); }
+  .js .data-table .inline-actions { justify-content: flex-start; }
 }
 @media print {
   .topbar, .sidebar, .topnav { display: none; }
@@ -677,6 +691,7 @@ a { color: inherit; text-decoration: none; }
    .topnav > .topnav-link[.is-active]   owner/client top menu     (.tnav a.on)
    .notif-bell + .notif-bell-count      bell with unread count     (.bell, .bell i)
    .nav-count                 waiting-work number beside a menu link
+   .menu-btn                  phone-only button that opens #menu (h4r.js)
    .avatar                    initials circle                      (.av)
    .app-shell                 flex row: .sidebar + .main-content   (.shell)
    .sidebar > .sidebar-link[.is-active] + .sidebar-group-label     (.side, .side a.on, .side .grp)
