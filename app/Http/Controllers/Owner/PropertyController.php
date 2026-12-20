@@ -119,18 +119,24 @@ class PropertyController extends Controller
     {
         $this->own($property);
 
-        $request->validate(['photo' => ['required', 'image', 'max:4096']]);
-
-        if ($property->photos()->count() >= self::MAX_PHOTOS) {
-            throw ValidationException::withMessages(['photo' => 'A property can have up to '.self::MAX_PHOTOS.' photos.']);
-        }
-
-        $property->photos()->create([
-            'file_path' => $request->file('photo')->store('property-photos', 'local'),
-            'sort_order' => $property->photos()->count(),
+        $request->validate(['photos' => ['required', 'array'], 'photos.*' => ['image', 'max:4096']], [
+            'photos.*.image' => 'Each file must be a photo (JPG, PNG or WebP).',
+            'photos.*.max' => 'Each photo must be 4 MB or smaller.',
         ]);
 
-        return back()->with('status', 'Photo added.');
+        $room = self::MAX_PHOTOS - $property->photos()->count();
+        if (count($request->file('photos')) > $room) {
+            throw ValidationException::withMessages(['photos' => 'A property can have up to '.self::MAX_PHOTOS." photos. You can add {$room} more."]);
+        }
+
+        foreach ($request->file('photos') as $file) {
+            $property->photos()->create([
+                'file_path' => $file->store('property-photos', 'local'),
+                'sort_order' => $property->photos()->count(),
+            ]);
+        }
+
+        return back()->with('status', count($request->file('photos')) === 1 ? 'Photo added.' : count($request->file('photos')).' photos added.');
     }
 
     public function photoDestroy(Property $property, PropertyPhoto $photo)
@@ -172,6 +178,7 @@ class PropertyController extends Controller
             'property_type' => ['required', Rule::in(['apartment', 'flat'])],
             'rooms' => ['required', 'integer', 'between:1,20'],
             'monthly_rent' => ['required', 'numeric', 'min:1', 'max:9999999'],
+            'description' => ['nullable', 'string', 'max:2000'],
         ]);
     }
 }

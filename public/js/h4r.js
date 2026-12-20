@@ -1,6 +1,6 @@
 /*
- * Housing 4 Raajje (H4R): the only script in the app. Both jobs are for small screens,
- * and every page still works without it (the menu stays open and tables scroll sideways).
+ * Housing 4 Raajje (H4R): the only script in the app. Every page still works without it:
+ * the menu stays open, tables scroll sideways and the Print button stays hidden.
  * The matching styles are in the "Small screens" part of css/redesign.css.
  */
 
@@ -24,4 +24,10 @@ for (const table of document.querySelectorAll('.data-table')) {
         if (row.cells.length !== names.length) continue; // "nothing here yet" rows span every column
         [...row.cells].forEach((cell, i) => { cell.dataset.label = names[i]; });
     }
+}
+
+// 3. Print buttons (leases): hidden until the script can make them work.
+for (const print of document.querySelectorAll('.print-btn')) {
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
 }

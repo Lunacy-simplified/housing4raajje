@@ -37,7 +37,7 @@
                     <tbody>
                         @forelse ($applications as $application)
                             <tr>
-                                <td class="text-mono">{{ $application->reference }}</td>
+                                <td><span class="text-mono">{{ $application->reference }}</span><small>Sent {{ $application->submitted_at?->format('j M Y') }}</small></td>
                                 <td>
                                     <b>{{ $application->property->house_name }}</b>
                                     <small>MVR {{ number_format($application->property->monthly_rent, 2) }} · {{ $application->property->district->name }}</small>
@@ -45,6 +45,16 @@
                                 <td>
                                     <b>{{ $application->client->name }}</b>
                                     <small>{{ $application->client->phone }} · budget {{ $application->client->clientProfile->max_monthly_rent ? 'MVR '.number_format($application->client->clientProfile->max_monthly_rent) : 'not given' }}</small>
+                                    @php($seen = $viewings[$application->property_id.'-'.$application->client_user_id] ?? null)
+                                    <small>
+                                        @if (! $seen)
+                                            Hasn't viewed it
+                                        @elseif ($seen->status === 'scheduled')
+                                            Viewing booked {{ $seen->scheduled_for->format('j M Y') }}
+                                        @else
+                                            Viewing {{ str_replace('_', ' ', $seen->status) }}{{ $seen->feedbackCategory ? ': '.$seen->feedbackCategory->label : '' }}
+                                        @endif
+                                    </small>
                                 </td>
                                 <td>{{ $application->leaseTerm->label }}<small>from {{ $application->requested_start_date->format('j M Y') }}</small></td>
                                 <td>{{ $application->occupants }} {{ Str::plural('person', $application->occupants) }}<small>{{ $application->employer ?? 'No employer given' }} · {{ $application->income_bracket ?? 'income not given' }}</small></td>

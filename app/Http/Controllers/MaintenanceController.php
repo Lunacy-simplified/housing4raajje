@@ -6,6 +6,7 @@ use App\Models\MaintenanceRequest;
 use App\Models\Property;
 use App\Notifications\Notice;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 /** Owners and clients report repairs; the property's branch handles them. */
@@ -23,7 +24,7 @@ class MaintenanceController extends Controller
             'properties' => $this->properties($request)->get()->mapWithKeys(fn ($p) => [$p->id => "{$p->reference} · {$p->house_name}"]),
             'requests' => MaintenanceRequest::where('raised_by_user_id', $user->id)
                 ->orWhereHas('property', fn ($q) => $q->where('owner_user_id', $user->id))
-                ->with('property')->latest()->get(),
+                ->with('property', 'assignedTo')->latest()->get(),
         ]);
     }
 
@@ -34,6 +35,7 @@ class MaintenanceController extends Controller
             'category' => ['required', Rule::in(self::CATEGORIES)],
             'priority' => ['required', Rule::in(self::PRIORITIES)],
             'description' => ['required', 'string', 'max:2000'],
+            'photo' => ['nullable', 'image', 'max:4096'],
         ]);
 
         $user = $request->user();
@@ -41,6 +43,7 @@ class MaintenanceController extends Controller
         $lease = $property->leases()->where('status', 'active')->first();
 
         $maintenance = new MaintenanceRequest($data);
+        $maintenance->photo_path = $request->file('photo')?->store('maintenance-photos', 'local');
         $maintenance->property_id = $property->id;
         $maintenance->lease_id = $lease?->id;
         $maintenance->raised_by_user_id = $user->id;
@@ -61,6 +64,19 @@ class MaintenanceController extends Controller
         );
 
         return back()->with('status', 'Maintenance request sent to the branch.');
+    }
+
+    /** The reporter's photo: for the reporter, the owner and the property's branch staff. */
+    public function photo(Request $request, MaintenanceRequest $maintenance)
+    {
+        $user = $request->user();
+        abort_unless($maintenance->photo_path && (
+            $user->id === $maintenance->raised_by_user_id
+            || $user->id === $maintenance->property->owner_user_id
+            || ($user->isStaff() && $user->branchId() === $maintenance->property->branch_id)
+        ), 404);
+
+        return response()->file(Storage::disk('local')->path($maintenance->photo_path));
     }
 
     /** Properties the user may report on: an owner's approved ones, or the ones a client is renting. */

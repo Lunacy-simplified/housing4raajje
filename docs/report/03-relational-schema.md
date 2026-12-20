@@ -90,12 +90,12 @@ erDiagram
 
 ### Properties
 
-- **properties**(**id**, reference, *owner_user_id* → users, *district_id* → districts, *branch_id* → branches, house_name, road, unit_no, floor, property_type, rooms, monthly_rent, verification_status, availability_status, submitted_at, *verified_by_user_id* → users, verified_at)
+- **properties**(**id**, reference, *owner_user_id* → users, *district_id* → districts, *branch_id* → branches, house_name, road, unit_no, floor, property_type, rooms, monthly_rent, verification_status, availability_status, submitted_at, *verified_by_user_id* → users, verified_at, description)
 - **property_photos**(**id**, *property_id* → properties, file_path, sort_order)
 
 ### Viewings and applications
 
-- **viewings**(**id**, *property_id* → properties, *client_user_id* → users, status, requested_at, scheduled_for, *scheduled_by_user_id* → users, *feedback_category_id* → feedback_categories, staff_note, *logged_by_user_id* → users, logged_at)
+- **viewings**(**id**, *property_id* → properties, *client_user_id* → users, status, requested_at, scheduled_for, *scheduled_by_user_id* → users, *feedback_category_id* → feedback_categories, staff_note, *logged_by_user_id* → users, logged_at, client_note)
 - **applications**(**id**, reference, *property_id* → properties, *client_user_id* → users, *lease_term_id* → lease_terms, requested_start_date, occupants, employer, income_bracket, status, submitted_at, reviewed_at, *reviewed_by_user_id* → users, decision_note)
 
 ### Leases and money
@@ -107,7 +107,7 @@ erDiagram
 
 ### Support
 
-- **maintenance_requests**(**id**, *property_id* → properties, *lease_id* → leases, *raised_by_user_id* → users, category, description, priority, status, *assigned_to_user_id* → users, resolved_at)
+- **maintenance_requests**(**id**, *property_id* → properties, *lease_id* → leases, *raised_by_user_id* → users, category, description, priority, status, *assigned_to_user_id* → users, resolved_at, photo_path, staff_note)
 - **inquiries**(**id**, *branch_id* → branches, *logged_by_user_id* → users, channel, contact_name, contact_phone, *related_user_id* → users, subject, details, status)
 - **support_tickets**(**id**, *inquiry_id* → inquiries, *branch_id* → branches, *opened_by_user_id* → users, *assigned_to_user_id* → users, subject, description, status, resolved_at)
 - **escalations**(**id**, *branch_id* → branches, *raised_by_user_id* → users, *lease_id* → leases, *maintenance_request_id* → maintenance_requests, *application_id* → applications, reason, status, *resolved_by_user_id* → users, resolution, resolved_at)

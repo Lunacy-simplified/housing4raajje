@@ -1,6 +1,6 @@
 {{--
     The lease itself, shared by the staff page and the client/owner page.
-    Needs $lease with property.district, client, owner, executedBy.staffProfile, paymentMethod, signatures and payments loaded.
+    Needs $lease with property.district, property.branch, client, owner, executedBy.staffProfile, paymentMethod, signatures and payments loaded.
 --}}
 <section class="card">
     <div class="card-header">
@@ -38,6 +38,40 @@
 </section>
 
 <section class="card">
+    <div class="card-header">
+        <h2 class="card-title">Terms</h2>
+    </div>
+    <div class="card-body">
+        @include('partials.lease-terms')
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <h2 class="card-title">Payments</h2>
+    </div>
+    @if ($lease->status === 'active')
+        @php($owed = $lease->advanceOwed())
+        @php($unpaid = $lease->firstUnpaidMonth())
+        <div class="card-body">
+            <dl class="detail-list">
+                <dt>Advance</dt>
+                <dd>{{ $owed > 0 ? 'MVR '.number_format($owed, 2).' still to pay' : 'Paid' }}</dd>
+                <dt>Rent</dt>
+                <dd>
+                    @if (! $unpaid)
+                        Paid for the whole lease
+                    @elseif ($unpaid->isFuture() || $unpaid->isCurrentMonth())
+                        Next due: {{ $unpaid->format('F Y') }}, MVR {{ number_format($lease->monthly_rent, 2) }} by the 5th
+                    @else
+                        <b>{{ $unpaid->format('F Y') }} is overdue</b>
+                    @endif
+                </dd>
+                <dt>How to pay</dt>
+                <dd>{{ $lease->paymentMethod->name }} at the {{ $lease->property->branch->name }} branch{{ $lease->property->branch->phone ? ' (call '.$lease->property->branch->phone.')' : '' }}, quoting {{ $lease->reference }}. Staff record it and you get a receipt here.</dd>
+            </dl>
+        </div>
+    @endif
     <div class="table-scroll">
         <table class="data-table">
             <thead>

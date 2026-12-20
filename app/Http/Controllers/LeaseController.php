@@ -25,7 +25,7 @@ class LeaseController extends Controller
     {
         return view('leases.show', [
             'party' => $this->party($request, $lease),
-            'lease' => $lease->load('property.district', 'client', 'owner', 'executedBy.staffProfile', 'paymentMethod', 'signatures', 'payments.paymentMethod'),
+            'lease' => $lease->load('property.district', 'property.branch', 'client', 'owner', 'executedBy.staffProfile', 'paymentMethod', 'signatures', 'payments.paymentMethod'),
         ]);
     }
 

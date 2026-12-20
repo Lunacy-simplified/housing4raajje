@@ -81,7 +81,7 @@ class LeaseController extends Controller
         $this->inBranch($lease->property->branch_id);
 
         return view('staff.leases.show', [
-            'lease' => $lease->load('property.district', 'client', 'owner', 'executedBy.staffProfile', 'paymentMethod', 'signatures', 'payments.paymentMethod'),
+            'lease' => $lease->load('property.district', 'property.branch', 'client', 'owner', 'executedBy.staffProfile', 'paymentMethod', 'signatures', 'payments.paymentMethod'),
             'methods' => $this->methods(),
         ]);
     }

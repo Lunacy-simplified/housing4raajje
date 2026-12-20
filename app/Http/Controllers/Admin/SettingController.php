@@ -26,6 +26,6 @@ class SettingController extends Controller
 
         Audit::log('setting.update', $setting, ['value' => $old], ['value' => $data['value']]);
 
-        return back()->with('status', "Setting {$setting->key} updated.");
+        return back()->with('status', "{$setting->label()} updated.");
     }
 }

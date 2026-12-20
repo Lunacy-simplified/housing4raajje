@@ -37,6 +37,10 @@
                 <x-field name="floor" label="Floor (optional)" type="number" min="0" max="100" :value="$property->floor" />
                 <x-field name="monthly_rent" label="Monthly rent (MVR)" type="number" min="1" step="0.01" :value="$property->monthly_rent" required />
             </div>
+            <div class="mt">
+                <x-textarea name="description" label="Description (optional)" :value="$property->description" maxlength="2000"
+                    hint="What a renter should know: furnished or not, air conditioning, view, what is nearby." />
+            </div>
         </div>
 
         <div class="form-footer">

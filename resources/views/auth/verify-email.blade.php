@@ -10,7 +10,7 @@
 @section('content')
     <div>
         <h1 class="page-title">Please verify your email to continue</h1>
-        <p class="page-subtitle">We've sent a verification link to your email address. Open the email and click the link to verify your account.</p>
+        <p class="page-subtitle">We sent a link to <b>{{ auth()->user()->email }}</b>. Open the email and select the link. It can take a minute to arrive; check your spam folder too.</p>
     </div>
 
     @include('partials.status')
@@ -29,6 +29,10 @@
         @csrf
         <button type="submit" class="btn btn-primary btn-block">Resend verification email</button>
     </form>
+
+    <p class="form-hint text-center mt">
+        <a class="text-link" href="{{ route(auth()->user()->dashboardRoute()) }}">Back to your dashboard</a>
+    </p>
 
     <div class="mt">
         @include('partials.logout')

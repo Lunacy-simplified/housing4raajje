@@ -347,6 +347,7 @@ Apartments registered by owners, with their review stage and availability.
 | `verified_at` | timestamptz | no |  |  | When the property was approved |
 | `created_at` | timestamp | no |  |  |  |
 | `updated_at` | timestamp | no |  |  |  |
+| `description` | text | no |  |  | Owner's description of the home shown to clients, e.g. furnishing, view, nearby amenities |
 
 Rules:
 
@@ -391,6 +392,7 @@ Each time a client asks to see a property, and what staff logged afterwards.
 | `logged_at` | timestamptz | no |  |  | When the outcome was logged; required once completed |
 | `created_at` | timestamp | no |  |  |  |
 | `updated_at` | timestamp | no |  |  |  |
+| `client_note` | varchar(200) | no |  |  | When the client would like to view, in their words, e.g. weekday evenings |
 
 Rules:
 
@@ -555,6 +557,8 @@ Repairs reported by owners or clients.
 | `resolved_at` | timestamptz | no |  |  | When the repair was completed |
 | `created_at` | timestamp | no |  |  |  |
 | `updated_at` | timestamp | no |  |  |  |
+| `photo_path` | varchar(255) | no |  |  | Photo of the problem on the private disk, if the reporter added one |
+| `staff_note` | text | no |  |  | Latest note from staff to the person who reported the problem |
 
 Rules:
 

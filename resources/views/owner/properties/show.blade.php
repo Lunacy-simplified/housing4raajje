@@ -66,10 +66,13 @@
                     @endif
                     <form method="POST" action="{{ route('owner.properties.photos.store', $property) }}" enctype="multipart/form-data" class="inline-actions mt">
                         @csrf
-                        <input type="file" name="photo" accept="image/*" aria-label="Photo" required>
-                        <button type="submit" class="btn btn-sm">Add photo</button>
+                        <input type="file" name="photos[]" accept="image/*" aria-label="Photos" multiple required>
+                        <button type="submit" class="btn btn-sm">Add photos</button>
                     </form>
-                    <p class="form-hint mt">Up to 6 photos, 4 MB each.</p>
+                    <p class="form-hint mt">Up to 6 photos, 4 MB each. You can pick several at once.</p>
+                    @foreach ($errors->get('photos*') as $messages)
+                        <span class="form-error" role="alert">{{ $messages[0] }}</span>
+                    @endforeach
                 </div>
             </section>
 
@@ -91,7 +94,7 @@
                             <tbody>
                                 @forelse ($viewings as $viewing)
                                     <tr>
-                                        <td>{{ ($viewing->scheduled_for ?? $viewing->logged_at)->format('d/m/Y') }}</td>
+                                        <td>{{ ($viewing->scheduled_for ?? $viewing->logged_at)->format('j M Y') }}</td>
                                         <td>{{ $viewing->loggedBy->name }}</td>
                                         <td>{{ $viewing->feedbackCategory->label }}</td>
                                         <td>{{ $viewing->staff_note ?? '—' }}</td>

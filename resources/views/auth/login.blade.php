@@ -49,5 +49,5 @@
         <a class="btn btn-block" href="{{ route('register', 'client') }}">Register as a client</a>
         <a class="btn btn-block" href="{{ route('register', 'owner') }}">Register as a property owner</a>
     </div>
-    <p class="form-hint text-center mt">Staff accounts are created by an administrator.</p>
+    <p class="form-hint text-center mt">Just looking? <a class="text-link" href="{{ route('home') }}">Browse homes for rent</a>. Staff accounts are created by an administrator.</p>
 @endsection

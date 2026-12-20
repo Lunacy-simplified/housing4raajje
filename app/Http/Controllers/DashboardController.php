@@ -57,6 +57,8 @@ class DashboardController extends Controller
             if ($lease->advanceOwed() > 0) {
                 $steps[] = ['Pay the MVR '.number_format($lease->advanceOwed())." advance for {$lease->property->house_name} {$where}."
                     .($lease->start_date->isFuture() ? " Your lease starts on {$lease->start_date->format('j M Y')}." : ''), route('leases.show', $lease), 'Open lease'];
+            } elseif ($lease->start_date->isFuture()) {
+                $steps[] = ["Your lease for {$lease->property->house_name} starts on {$lease->start_date->format('j M Y')}. The first rent is due by the 5th of {$lease->start_date->format('F')}.", route('leases.show', $lease), 'Open lease'];
             } elseif ($month = $lease->rentDueMonth()) {
                 $steps[] = ["Rent for {$month->format('F Y')} on {$lease->property->house_name} isn't recorded yet. Pay {$where}.", route('leases.show', $lease), 'Open lease'];
             }

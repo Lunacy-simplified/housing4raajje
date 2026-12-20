@@ -10,6 +10,9 @@
             <h1 class="page-title">{{ $lease->reference }}</h1>
             <div class="page-tags"><x-pill :status="$lease->status" :label="$lease->statusLabel()" /></div>
         </div>
+        <div class="page-actions">
+            <button type="button" class="btn print-btn" hidden>Print</button>
+        </div>
     </div>
 
     <div class="layout-split">

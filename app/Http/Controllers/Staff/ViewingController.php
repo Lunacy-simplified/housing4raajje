@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\FeedbackCategory;
 use App\Models\Viewing;
 use App\Notifications\Notice;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 /** Viewing log: book a slot, then record what the client said after the visit. */
 class ViewingController extends Controller
@@ -31,6 +33,14 @@ class ViewingController extends Controller
         $this->open($viewing);
 
         $data = $request->validate(['scheduled_for' => ['required', 'date', 'after:now']]);
+
+        // One viewing at a time per property: keep an hour clear either side.
+        $when = Carbon::parse($data['scheduled_for']);
+        $clash = Viewing::where('property_id', $viewing->property_id)->where('id', '!=', $viewing->id)->where('status', 'scheduled')
+            ->whereBetween('scheduled_for', [$when->copy()->subMinutes(59), $when->copy()->addMinutes(59)])->first();
+        if ($clash) {
+            throw ValidationException::withMessages(['scheduled_for' => 'Another viewing is booked at this property at '.$clash->scheduled_for->format('g:i a').'. Pick a time at least an hour apart.']);
+        }
 
         $viewing->scheduled_for = $data['scheduled_for'];
         $viewing->scheduled_by_user_id = $request->user()->id;

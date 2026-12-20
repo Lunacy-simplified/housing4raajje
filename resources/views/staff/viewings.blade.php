@@ -46,6 +46,9 @@
                                 <td>
                                     {{ $viewing->scheduled_for?->format('j M Y, g:i a') ?? 'Not booked' }}
                                     <small>Asked {{ $viewing->requested_at->diffForHumans() }}</small>
+                                    @if ($viewing->client_note)
+                                        <small>Suits them: {{ $viewing->client_note }}</small>
+                                    @endif
                                 </td>
                                 <td><x-pill :status="$viewing->status" /></td>
                                 <td>

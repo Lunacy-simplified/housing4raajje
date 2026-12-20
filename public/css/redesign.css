@@ -494,6 +494,10 @@ a { color: inherit; text-decoration: none; }
 .mb          { margin-bottom: var(--space-7); }
 .grow        { flex: 1; min-width: 0; }
 .outcome-form { min-width: 260px; }   /* a viewing outcome form inside a table cell */
+.pre-line    { white-space: pre-line; }   /* keeps the line breaks people typed */
+.plain-list  { list-style: none; margin: 0; padding: 0; }
+.plain-list li + li { margin-top: var(--space-2); }
+.section-label { font: var(--weight-medium) var(--text-sm) var(--font-ui); color: var(--color-muted); margin: 0 0 var(--space-4); }   /* small heading over a row of stat cards */
 
 /* -----------------------------------------------------------------------------
    9. BADGES (soft tag with coloured left edge; ALWAYS contains a word)
@@ -618,6 +622,8 @@ a { color: inherit; text-decoration: none; }
 .document-page h2 { font: var(--weight-medium) var(--text-4xl) var(--font-heading); color: var(--color-ink); margin: 26px 0 var(--space-1); }
 .document-page h3 { font: var(--weight-medium) var(--text-lg) var(--font-heading); color: var(--color-ink); margin: 26px 0 var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
 .document-page p  { font-size: var(--text-base); line-height: var(--leading-doc); margin: 0 0 var(--space-4); }
+.terms-list { margin: 0 0 var(--space-4); padding-left: var(--space-8); font-size: var(--text-base); line-height: var(--leading-doc); }
+.terms-list li + li { margin-top: var(--space-2); }
 .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-4); }
 .signature-box { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-6) var(--space-7); font-size: var(--text-sm); color: var(--color-muted); }
 .signature-box b { display: block; font: var(--weight-medium) var(--text-md) var(--font-ui); color: var(--color-ink); margin: var(--space-1) 0; }
@@ -637,6 +643,7 @@ a { color: inherit; text-decoration: none; }
   .property-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .menu-btn { display: none; }   /* phones only, see below */
+.print-btn[hidden] { display: none; }   /* h4r.js shows it */
 
 @media (max-width: 900px) {
   .app-shell { flex-direction: column; min-height: 0; }
@@ -674,7 +681,8 @@ a { color: inherit; text-decoration: none; }
   .js .data-table .inline-actions { justify-content: flex-start; }
 }
 @media print {
-  .topbar, .sidebar, .topnav { display: none; }
+  .topbar, .sidebar, .topnav, .page-actions, .page-back, form, details { display: none; }
+  .layout-split { display: block; }
   .document-page { margin: 0; border: 0; max-width: none; padding: 0; min-height: 0; }
 }
 

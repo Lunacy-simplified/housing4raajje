@@ -29,7 +29,10 @@ class ViewingController extends Controller
             throw ValidationException::withMessages(['viewing' => 'You already have a viewing open for this property.']);
         }
 
+        $data = $request->validate(['client_note' => ['nullable', 'string', 'max:200']]);
+
         $viewing = new Viewing;
+        $viewing->client_note = $data['client_note'] ?? null;
         $viewing->property_id = $property->id;
         $viewing->client_user_id = $user->id;
         $viewing->save();
@@ -37,7 +40,7 @@ class ViewingController extends Controller
         Notice::to(
             $property->branch->staff('property_specialist', 'receptionist')->get(),
             "Viewing to book: {$property->reference}",
-            "{$user->name} wants to see {$property->house_name}.",
+            "{$user->name} wants to see {$property->house_name}.".($viewing->client_note ? " Suits them: {$viewing->client_note}" : ''),
             route('staff.viewings.index')
         );
         Notice::to(
