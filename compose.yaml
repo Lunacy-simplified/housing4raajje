@@ -2,7 +2,7 @@ services:
     app:
         build: .
         ports:
-            - "8000:80"
+            - "127.0.0.1:8000:80"
         volumes:
             - .:/var/www/html
             - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/99-uploads.ini:ro
@@ -10,11 +10,22 @@ services:
             db:
                 condition: service_healthy
 
+    # Sends queued emails (Notice). Restart it after changing PHP code: workers keep the old code loaded.
+    queue:
+        build: .
+        command: php artisan queue:work --tries=3 --max-time=3600
+        restart: unless-stopped
+        volumes:
+            - .:/var/www/html
+        depends_on:
+            db:
+                condition: service_healthy
+
     mailpit:
         image: axllent/mailpit
         ports:
-          - "8025:8025"
-          - "1025:1025"
+          - "127.0.0.1:8025:8025"
+          - "127.0.0.1:1025:1025"
 
     db:
         image: postgres:18-alpine
@@ -23,7 +34,7 @@ services:
             POSTGRES_USER: ${DB_USERNAME}
             POSTGRES_PASSWORD: ${DB_PASSWORD}
         ports:
-            - "5432:5432"
+            - "127.0.0.1:5432:5432"
         volumes:
             - pgdata:/var/lib/postgresql
         healthcheck:

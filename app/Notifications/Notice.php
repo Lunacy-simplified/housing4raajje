@@ -2,20 +2,40 @@
 
 namespace App\Notifications;
 
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
  * The one general-purpose alert: saved in-app (notifications table) and emailed.
  * Send with Notice::to($user, 'Title', 'What happened.', route('...')).
+ *
+ * The in-app copy is written during the request; the email waits on the queue, so a
+ * slow mail server never holds up the page (needs `php artisan queue:work` running).
  */
-class Notice extends Notification
+class Notice extends Notification implements ShouldQueue
 {
+    use Queueable;
+
+    public $tries = 3;
+
+    public $backoff = 60;
+
     public function __construct(
         public string $title,
         public string $body,
         public ?string $url = null,
-    ) {}
+    ) {
+        // Don't email about an action whose transaction is rolled back.
+        $this->afterCommit();
+    }
+
+    /** The bell updates at once; only the email goes through the queue worker. */
+    public function viaConnections(): array
+    {
+        return ['database' => 'sync'];
+    }
 
     /** Send to one user or many. A failed email must never break the action that caused it. */
     public static function to($users, string $title, string $body, ?string $url = null): void
