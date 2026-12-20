@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\District;
 use App\Models\Property;
 use App\Models\PropertyPhoto;
+use App\Notifications\Notice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -87,6 +88,13 @@ class PropertyController extends Controller
         $property->submitted_at = now();
         $property->save();
 
+        Notice::to(
+            $property->branch->staff('property_specialist', 'branch_manager')->get(),
+            "New property to check: {$property->reference}",
+            "{$property->owner->name} submitted {$property->house_name}, {$property->district->name}.",
+            route('staff.properties.show', $property)
+        );
+
         return back()->with('status', "Submitted to the {$property->branch->name} branch for review.");
     }
 
@@ -111,18 +119,24 @@ class PropertyController extends Controller
     {
         $this->own($property);
 
-        $request->validate(['photo' => ['required', 'image', 'max:4096']]);
-
-        if ($property->photos()->count() >= self::MAX_PHOTOS) {
-            throw ValidationException::withMessages(['photo' => 'A property can have up to '.self::MAX_PHOTOS.' photos.']);
-        }
-
-        $property->photos()->create([
-            'file_path' => $request->file('photo')->store('property-photos', 'local'),
-            'sort_order' => $property->photos()->count(),
+        $request->validate(['photos' => ['required', 'array'], 'photos.*' => ['image', 'max:4096']], [
+            'photos.*.image' => 'Each file must be a photo (JPG, PNG or WebP).',
+            'photos.*.max' => 'Each photo must be 4 MB or smaller.',
         ]);
 
-        return back()->with('status', 'Photo added.');
+        $room = self::MAX_PHOTOS - $property->photos()->count();
+        if (count($request->file('photos')) > $room) {
+            throw ValidationException::withMessages(['photos' => 'A property can have up to '.self::MAX_PHOTOS." photos. You can add {$room} more."]);
+        }
+
+        foreach ($request->file('photos') as $file) {
+            $property->photos()->create([
+                'file_path' => $file->store('property-photos', 'local'),
+                'sort_order' => $property->photos()->count(),
+            ]);
+        }
+
+        return back()->with('status', count($request->file('photos')) === 1 ? 'Photo added.' : count($request->file('photos')).' photos added.');
     }
 
     public function photoDestroy(Property $property, PropertyPhoto $photo)
@@ -164,6 +178,7 @@ class PropertyController extends Controller
             'property_type' => ['required', Rule::in(['apartment', 'flat'])],
             'rooms' => ['required', 'integer', 'between:1,20'],
             'monthly_rent' => ['required', 'numeric', 'min:1', 'max:9999999'],
+            'description' => ['nullable', 'string', 'max:2000'],
         ]);
     }
 }

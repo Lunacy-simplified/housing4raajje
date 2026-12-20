@@ -22,6 +22,7 @@
                 @include('partials.logo-mark')
             </a>
 
+            <button type="button" class="menu-btn btn btn-sm" aria-controls="menu" aria-expanded="false">Menu</button>
             @include('partials.nav-top')
 
             <div class="topbar-right">

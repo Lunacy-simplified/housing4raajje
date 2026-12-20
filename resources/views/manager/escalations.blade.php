@@ -45,7 +45,7 @@
                                         <form method="POST" action="{{ route('manager.escalations.resolve', $escalation) }}" class="inline-actions">
                                             @csrf
                                             @method('PATCH')
-                                            <input name="resolution" class="form-control grow" placeholder="What was decided" aria-label="Resolution" required maxlength="1000">
+                                            <input name="resolution" class="form-control grow" placeholder="What was decided (the client and owner see this)" aria-label="Resolution" required maxlength="1000">
                                             <button type="submit" class="btn btn-sm">Resolve</button>
                                         </form>
                                     @else

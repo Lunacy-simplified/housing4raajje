@@ -12,9 +12,16 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\ProfileController;
+use App\Support\PropertySearch;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
+// Anyone can browse homes for rent; signed-in users go to their own dashboard.
+Route::get('/', fn (Request $request) => $request->user()
+    ? redirect()->route($request->user()->dashboardRoute())
+    : view('home', PropertySearch::run($request)))->name('home');
+Route::view('/terms', 'terms')->name('terms');
+Route::get('/photos/{photo}', [PhotoController::class, 'show'])->name('photos.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -101,7 +108,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
-    Route::get('/photos/{photo}', [PhotoController::class, 'show'])->name('photos.show');
+    Route::get('/maintenance/{maintenance}/photo', [MaintenanceController::class, 'photo'])->name('maintenance.photo');
 });
 
 // Conversations: owners and clients take part; branch staff supervise (not administrators).

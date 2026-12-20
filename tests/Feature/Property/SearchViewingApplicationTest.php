@@ -74,6 +74,10 @@ class SearchViewingApplicationTest extends TestCase
 
         $specialist = $this->staff('property_specialist');
         $this->actingAs($specialist)->patch(route('staff.viewings.log', $viewing), ['status' => 'completed'])
+            ->assertSessionHasErrors('status');   // it hasn't happened yet
+
+        $this->travel(3)->days();
+        $this->actingAs($specialist)->patch(route('staff.viewings.log', $viewing), ['status' => 'completed'])
             ->assertSessionHasErrors('feedback_category_id');
 
         $this->actingAs($specialist)->patch(route('staff.viewings.log', $viewing), [
@@ -90,6 +94,20 @@ class SearchViewingApplicationTest extends TestCase
         $this->actingAs($owner)->get(route('owner.properties.show', $property))
             ->assertSee('Financial constraint')->assertSee('100%')->assertSee('Little expensive')
             ->assertSee($specialist->name)->assertDontSee($client->name);
+    }
+
+    public function test_staff_cancelling_a_viewing_tells_the_client_why(): void
+    {
+        $property = $this->property();
+        $client = $this->client();
+        $this->actingAs($client)->post(route('client.viewings.store', $property));
+        $specialist = $this->staff('property_specialist');
+
+        $this->actingAs($specialist)->get(route('staff.viewings.index'))
+            ->assertSee('Completed and no show open after the booked time.')->assertDontSee('<option value="completed">', false);
+        $this->actingAs($specialist)->patch(route('staff.viewings.log', Viewing::sole()), ['status' => 'cancelled', 'staff_note' => 'Owner is abroad until March.']);
+
+        $this->assertSame('Owner is abroad until March.', $client->notifications()->first()->data['body']);
     }
 
     public function test_receptionist_cannot_log_a_viewing_outcome(): void

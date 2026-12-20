@@ -87,7 +87,7 @@
         <div class="form-group">
             <label class="form-check">
                 <input type="checkbox" name="terms" value="1" {{ old('terms') ? 'checked' : '' }} required>
-                I accept the terms and conditions
+                I accept the <a class="text-link" href="{{ route('terms') }}" target="_blank">terms and conditions</a>
             </label>
             @error('terms')
                 <span class="form-error" role="alert">{{ $message }}</span>

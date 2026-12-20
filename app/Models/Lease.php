@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Refreshes;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +31,43 @@ class Lease extends Model
             'activated_at' => 'datetime',
             'terminated_at' => 'datetime',
         ];
+    }
+
+    /** Status in words when the code alone would mislead: an active lease that hasn't begun reads "Starts 1 Jan 2027". */
+    public function statusLabel(): ?string
+    {
+        return $this->status === 'active' && $this->start_date->isFuture() ? 'Starts '.$this->start_date->format('j M Y') : null;
+    }
+
+    /** First month of the lease with no rent recorded, or null when every month is paid. */
+    public function firstUnpaidMonth(): ?Carbon
+    {
+        $paid = $this->payments()->where('kind', 'rent')->pluck('period_month')->map->format('Y-m');
+
+        for ($month = $this->start_date->copy()->startOfMonth(); $month <= $this->end_date; $month->addMonth()) {
+            if (! $paid->contains($month->format('Y-m'))) {
+                return $month;
+            }
+        }
+
+        return null;
+    }
+
+    /** The unpaid month the client should be paying now; null before the lease starts or when rent is up to date. */
+    public function rentDueMonth(): ?Carbon
+    {
+        if ($this->status !== 'active' || $this->start_date->isFuture()) {
+            return null;
+        }
+        $month = $this->firstUnpaidMonth();
+
+        return $month && $month <= now() ? $month : null;
+    }
+
+    /** Advance or deposit still to be paid, in MVR. */
+    public function advanceOwed(): float
+    {
+        return max(0, (float) $this->advance_amount - (float) $this->payments()->where('kind', 'advance')->sum('amount'));
     }
 
     public function application(): BelongsTo

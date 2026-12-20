@@ -30,21 +30,37 @@
                         @forelse ($requests as $request)
                             <tr>
                                 <td><b>{{ $request->property->house_name }}</b><small class="text-mono">{{ $request->property->reference }}</small></td>
-                                <td><b>{{ ucfirst($request->category) }}</b><small>{{ $request->description }}</small></td>
+                                <td>
+                                    <b>{{ ucfirst($request->category) }}</b><small>{{ $request->description }}</small>
+                                    @if ($request->photo_path)
+                                        <a class="text-link text-link-sm" href="{{ route('maintenance.photo', $request) }}" target="_blank">See photo</a>
+                                    @endif
+                                </td>
                                 <td><x-pill :status="$request->priority" /></td>
                                 <td>{{ $request->raisedBy->name }}<small>{{ $request->raisedBy->phone }} · {{ $request->created_at->diffForHumans() }}</small></td>
-                                <td>{{ $request->assignedTo?->name ?? 'Nobody yet' }}</td>
+                                <td>{{ $request->assignedTo?->name ?? 'Nobody yet' }}@if ($request->staff_note)<small>{{ $request->staff_note }}</small>@endif</td>
                                 <td>
-                                    <form method="POST" action="{{ route('staff.maintenance.update', $request) }}" class="inline-actions">
-                                        @csrf
-                                        @method('PATCH')
-                                        <select name="status" class="form-control form-select" aria-label="Status">
-                                            @foreach (App\Http\Controllers\Staff\MaintenanceController::STATUSES as $status)
-                                                <option value="{{ $status }}" @selected($request->status === $status)>{{ ucfirst(str_replace('_', ' ', $status)) }}</option>
-                                            @endforeach
-                                        </select>
-                                        <button type="submit" class="btn btn-sm">Update</button>
-                                    </form>
+                                    <x-pill :status="$request->status" />
+                                    <details class="mt">
+                                        <summary class="text-link text-link-sm">Update</summary>
+                                        <form method="POST" action="{{ route('staff.maintenance.update', $request) }}" class="stack-sm mt outcome-form">
+                                            @csrf
+                                            @method('PATCH')
+                                            <select name="status" class="form-control form-select" aria-label="Status">
+                                                @foreach (App\Http\Controllers\Staff\MaintenanceController::STATUSES as $status)
+                                                    <option value="{{ $status }}" @selected($request->status === $status)>{{ ucfirst(str_replace('_', ' ', $status)) }}</option>
+                                                @endforeach
+                                            </select>
+                                            <select name="assigned_to_user_id" class="form-control form-select" aria-label="Handled by">
+                                                <option value="">Handled by: {{ $request->assignedTo ? $request->assignedTo->name : 'whoever updates it' }}</option>
+                                                @foreach ($staff as $id => $name)
+                                                    <option value="{{ $id }}" @selected($request->assigned_to_user_id === $id)>{{ $name }}</option>
+                                                @endforeach
+                                            </select>
+                                            <input name="staff_note" class="form-control" placeholder="Note for the reporter, e.g. plumber comes Tuesday" aria-label="Note for the reporter" maxlength="1000">
+                                            <button type="submit" class="btn btn-sm">Save</button>
+                                        </form>
+                                    </details>
                                     @include('partials.escalate', ['type' => 'maintenance', 'id' => $request->id])
                                 </td>
                             </tr>

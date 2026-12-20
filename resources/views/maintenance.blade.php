@@ -29,7 +29,15 @@
                                 <td class="text-mono">{{ $request->property->reference }}</td>
                                 <td><b>{{ ucfirst($request->category) }}</b><small>{{ $request->description }}</small></td>
                                 <td><x-pill :status="$request->priority" /></td>
-                                <td><x-pill :status="$request->status" /></td>
+                                <td>
+                                    <x-pill :status="$request->status" />
+                                    @if ($request->assignedTo)
+                                        <small>Handled by {{ $request->assignedTo->name }}</small>
+                                    @endif
+                                    @if ($request->staff_note)
+                                        <small>{{ $request->staff_note }}</small>
+                                    @endif
+                                </td>
                                 <td class="text-muted">{{ $request->created_at->diffForHumans() }}</td>
                             </tr>
                         @empty
@@ -43,7 +51,7 @@
         </section>
 
         @if ($properties->isNotEmpty())
-            <form method="POST" action="{{ route('maintenance.store') }}" class="card">
+            <form method="POST" action="{{ route('maintenance.store') }}" enctype="multipart/form-data" class="card">
                 @csrf
                 <div class="card-header">
                     <h2 class="card-title">Report a problem</h2>
@@ -55,6 +63,7 @@
                     <x-select name="priority" label="How urgent" value="medium" required
                         :options="['low' => 'Low', 'medium' => 'Medium', 'high' => 'High', 'urgent' => 'Urgent']" />
                     <x-textarea name="description" label="What is wrong?" maxlength="2000" required />
+                    <x-field name="photo" label="Photo (optional)" type="file" accept="image/*" hint="A picture helps the branch send the right person. Up to 4 MB." />
                 </div>
                 <div class="form-footer">
                     <button type="submit" class="btn btn-primary">Send request</button>

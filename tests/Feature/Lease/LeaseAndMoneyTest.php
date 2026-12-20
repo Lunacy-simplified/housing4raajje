@@ -114,8 +114,11 @@ class LeaseAndMoneyTest extends TestCase
             'payment_method_id' => $lease->payment_method_id, 'bank_reference' => 'SLIP-1', 'received_on' => today()->toDateString(),
         ];
 
+        $this->actingAs($receptionist)->get(route('staff.leases.show', $lease))->assertSee('value="'.now()->format('Y-m').'"', false);
         $this->actingAs($receptionist)->post(route('staff.leases.payments.store', $lease), ['period_month' => ''] + $form)
             ->assertSessionHasErrors('period_month');
+        $this->actingAs($receptionist)->post(route('staff.leases.payments.store', $lease), ['period_month' => now()->subMonth()->format('Y-m')] + $form)
+            ->assertSessionHasErrors(['period_month' => 'That month is before the lease starts ('.now()->format('F Y').').']);
         $this->actingAs($receptionist)->post(route('staff.leases.payments.store', $lease), $form)->assertSessionHasNoErrors();
 
         $payment = Payment::sole();
@@ -125,6 +128,15 @@ class LeaseAndMoneyTest extends TestCase
 
         // Staff from another branch can't touch this lease.
         $this->actingAs($this->staff('receptionist', 'VIL'))->post(route('staff.leases.payments.store', $lease), $form)->assertNotFound();
+    }
+
+    public function test_a_signed_lease_that_has_not_begun_shows_its_start_date(): void
+    {
+        $client = $this->client();
+        $lease = $this->lease($this->property(), $client, 'active', ['start_date' => today()->addMonth()]);
+
+        $this->actingAs($client)->get(route('leases.index'))->assertSee('Starts '.today()->addMonth()->format('j M Y'));
+        $this->actingAs($client)->get(route('client.dashboard'))->assertSee('Your lease starts on '.today()->addMonth()->format('j M Y'));
     }
 
     private function rentPayment(Lease $lease, float $amount, string $slip): Payment

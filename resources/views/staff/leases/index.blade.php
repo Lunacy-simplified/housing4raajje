@@ -67,7 +67,7 @@
                                 <td>{{ $lease->client->name }}</td>
                                 <td>{{ $lease->owner->name }}</td>
                                 <td>{{ $lease->start_date->format('j M Y') }} to {{ $lease->end_date->format('j M Y') }}</td>
-                                <td><x-pill :status="$lease->status" /></td>
+                                <td><x-pill :status="$lease->status" :label="$lease->statusLabel()" /></td>
                                 <td class="cell-end"><a href="{{ route('staff.leases.show', $lease) }}" class="btn btn-sm">Open</a></td>
                             </tr>
                         @empty

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Models\Application;
 use App\Models\Property;
+use App\Notifications\Notice;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -46,6 +47,19 @@ class ApplicationController extends Controller
         $application->status = 'submitted';
         $application->submitted_at = now();
         $application->save();
+
+        Notice::to(
+            $property->branch->staff('property_specialist', 'branch_manager')->get(),
+            "New application: {$application->reference}",
+            "{$user->name} applied to rent {$property->house_name}.",
+            route('staff.applications.index')
+        );
+        Notice::to(
+            $property->owner,
+            "{$user->name} applied to rent {$property->reference}",
+            'The branch reviews the application. You will be asked to sign if it goes ahead.',
+            route('owner.properties.show', $property)
+        );
 
         return redirect()->route('client.applications.index')
             ->with('status', "Application {$application->reference} submitted. The branch will review it.");

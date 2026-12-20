@@ -31,7 +31,7 @@
                                 <td><b>{{ $lease->property->house_name }}</b><small>{{ $lease->property->district->name }}</small></td>
                                 <td>{{ $lease->start_date->format('j M Y') }} to {{ $lease->end_date->format('j M Y') }}</td>
                                 <td class="cell-end">{{ number_format($lease->monthly_rent, 2) }}</td>
-                                <td><x-pill :status="$lease->status" /></td>
+                                <td><x-pill :status="$lease->status" :label="$lease->statusLabel()" /></td>
                                 <td class="cell-end">
                                     <a href="{{ route('leases.show', $lease) }}" class="btn btn-sm">
                                         {{ $lease->status === 'pending_signature' && ! $lease->signatures->contains('signed_by_user_id', auth()->id()) ? 'Read and sign' : 'Open' }}

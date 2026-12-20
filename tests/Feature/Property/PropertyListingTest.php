@@ -87,7 +87,7 @@ class PropertyListingTest extends TestCase
         $property = $this->property($owner, 'draft');
 
         $this->actingAs($owner)->post(route('owner.properties.photos.store', $property), [
-            'photo' => UploadedFile::fake()->create('front.jpg', 200, 'image/jpeg'),
+            'photos' => [UploadedFile::fake()->create('front.jpg', 200, 'image/jpeg')],
         ])->assertSessionHasNoErrors();
 
         $photo = $property->photos()->sole();

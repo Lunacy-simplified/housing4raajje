@@ -1,5 +1,5 @@
-{{-- Status label: always words, colour is a second cue. <x-pill :status="$lease->status" /> --}}
-@props(['status'])
+{{-- Status label: always words, colour is a second cue. <x-pill :status="$lease->status" />; :label overrides the words. --}}
+@props(['status', 'label' => null])
 @php
     $tone = match ($status) {
         'approved', 'active', 'available', 'paid', 'completed', 'resolved', 'verified' => 'badge-success',
@@ -10,4 +10,4 @@
         default => 'badge-neutral',
     };
 @endphp
-<span class="badge {{ $tone }}">{{ ucfirst(str_replace('_', ' ', $status)) }}</span>
+<span class="badge {{ $tone }}">{{ $label ?? ucfirst(str_replace('_', ' ', $status)) }}</span>

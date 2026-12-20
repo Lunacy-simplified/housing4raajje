@@ -21,12 +21,19 @@ class PaymentController extends Controller
 
         $data = $request->validate([
             'kind' => ['required', Rule::in(['rent', 'advance'])],
-            'period_month' => ['nullable', 'required_if:kind,rent', 'date_format:Y-m'],
+            'period_month' => [
+                'nullable', 'required_if:kind,rent', 'date_format:Y-m',
+                'after_or_equal:'.$lease->start_date->format('Y-m'), 'before_or_equal:'.$lease->end_date->format('Y-m'),
+            ],
             'amount' => ['required', 'numeric', 'min:0.01', 'max:99999999'],
             'payment_method_id' => ['required', Rule::exists('payment_methods', 'id')->where('is_active', true)],
             'bank_reference' => ['required', 'string', 'max:60'],
             'received_on' => ['required', 'date', 'before_or_equal:today'],
-        ], ['period_month.required_if' => 'Choose the month this rent covers.']);
+        ], [
+            'period_month.required_if' => 'Choose the month this rent covers.',
+            'period_month.after_or_equal' => 'That month is before the lease starts ('.$lease->start_date->format('F Y').').',
+            'period_month.before_or_equal' => 'That month is after the lease ends ('.$lease->end_date->format('F Y').').',
+        ]);
 
         // Months are stored as their first day. Advance payments have no month.
         $data['period_month'] = $data['kind'] === 'rent'

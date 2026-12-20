@@ -20,7 +20,7 @@
                 <div class="chat-message @if ($message->sender_user_id === auth()->id()) is-mine @endif">
                     <div class="chat-message-meta">
                         <span>{{ $message->sender->name }} ({{ $message->sender->role->name }})</span>
-                        <span>{{ $message->created_at->format('j M, g:i a') }}</span>
+                        <span>{{ $message->created_at->format('j M Y, g:i a') }}</span>
                     </div>
                     {{ $message->body }}
                 </div>

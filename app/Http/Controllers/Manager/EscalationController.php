@@ -35,6 +35,16 @@ class EscalationController extends Controller
         Audit::log('escalation.resolve', $escalation);
         Notice::to($escalation->raisedBy, 'Your escalation was resolved', str($data['resolution'])->limit(120), route('staff.dashboard'));
 
+        // The client and owner the dispute is about hear the decision too.
+        $subject = $escalation->lease ?? $escalation->application ?? $escalation->maintenanceRequest;
+        $client = $escalation->lease?->client ?? $escalation->application?->client ?? $escalation->maintenanceRequest?->raisedBy;
+        Notice::to(
+            [$client, $subject->property->owner],
+            "The branch manager decided on {$subject->property->reference}",
+            $data['resolution'],
+            $escalation->lease ? route('leases.show', $escalation->lease) : null
+        );
+
         return back()->with('status', 'Escalation resolved.');
     }
 }

@@ -27,6 +27,7 @@
                 @include('partials.logo-mark')
             </a>
             <span class="topbar-portal">{{ $user->role->name }}@if ($user->staffProfile?->branch?->name) · {{ $user->staffProfile->branch->name }}@endif</span>
+            <button type="button" class="menu-btn btn btn-sm" aria-controls="menu" aria-expanded="false">Menu</button>
             <div class="topbar-right">
                 @include('partials.account-links', ['class' => 'acct'])
                 @include('partials.logout')

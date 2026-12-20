@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'property_type',
     'rooms',
     'monthly_rent',
+    'description',
 ])]
 #[Refreshes('reference')]
 
@@ -29,6 +30,12 @@ class Property extends Model
             'submitted_at' => 'datetime',
             'verified_at' => 'datetime',
         ];
+    }
+
+    /** Approved and free to rent: what clients and the public can find. */
+    public function isListed(): bool
+    {
+        return $this->verification_status === 'approved' && $this->availability_status === 'available';
     }
 
     public function applications(): HasMany

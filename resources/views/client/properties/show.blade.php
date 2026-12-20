@@ -1,5 +1,6 @@
 {{--
-    One listing, for a client. Receives $property, $terms [id => label], $viewing and $application (open ones, or null).
+    One listing, for a client. Receives $property, $terms [id => label], $viewing and $application (open ones, or null)
+    and $threads (the client's conversations about it).
     BR-08: the owner's phone number is shown only once it's verified.
 --}}
 @extends('layouts.app')
@@ -27,9 +28,12 @@
             @if ($property->photos->isNotEmpty())
                 <div class="thumb-grid">
                     @foreach ($property->photos as $photo)
-                        <img class="photo-placeholder" src="{{ route('photos.show', $photo) }}" alt="Photo of {{ $property->house_name }}">
+                        <a href="{{ route('photos.show', $photo) }}" target="_blank" title="Open full size">
+                            <img class="photo-placeholder" src="{{ route('photos.show', $photo) }}" alt="Photo {{ $loop->iteration }} of {{ $property->house_name }}">
+                        </a>
                     @endforeach
                 </div>
+                <p class="form-hint">Select a photo to see it full size.</p>
             @endif
 
             <section class="card">
@@ -50,7 +54,17 @@
                     <h2 class="card-title">Ask a question</h2>
                 </div>
                 <div class="card-body">
-                    <p class="form-hint">The owner and the branch staff can both see and answer your message.</p>
+                    @if ($threads->isNotEmpty())
+                        <p class="form-hint">Your conversations about this home:</p>
+                        <ul class="plain-list mt">
+                            @foreach ($threads as $thread)
+                                <li><a class="text-link" href="{{ route('messages.show', $thread) }}">{{ $thread->subject }}</a> <span class="text-muted">· {{ $thread->updated_at->diffForHumans() }}</span></li>
+                            @endforeach
+                        </ul>
+                        <p class="form-hint mt">Or start a new one. The owner and the branch staff can both see and answer.</p>
+                    @else
+                        <p class="form-hint">The owner and the branch staff can both see and answer your message.</p>
+                    @endif
                     <input type="hidden" name="property_id" value="{{ $property->id }}">
                     <div class="stack mt">
                         <x-field name="subject" label="Subject" maxlength="150" required />
@@ -74,9 +88,12 @@
                             <div class="page-tags"><x-pill :status="$viewing->status" /></div>
                             <p class="form-hint mt">{{ $viewing->scheduled_for ? $viewing->scheduled_for->format('j M Y, g:i a') : 'The branch will confirm a date and time.' }}</p>
                         @else
-                            <form method="POST" action="{{ route('client.viewings.store', $property) }}">
+                            <form method="POST" action="{{ route('client.viewings.store', $property) }}" class="stack">
                                 @csrf
-                                <button type="submit" class="btn btn-sm">Request a viewing</button>
+                                <x-field name="client_note" label="When suits you? (optional)" maxlength="200" placeholder="e.g. weekday evenings, or Saturday morning" />
+                                <div>
+                                    <button type="submit" class="btn btn-sm">Request a viewing</button>
+                                </div>
                             </form>
                         @endif
                     </div>

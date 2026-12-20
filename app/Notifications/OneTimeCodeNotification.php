@@ -33,7 +33,7 @@ class OneTimeCodeNotification extends Notification
     public function toMail(): MailMessage
     {
         return (new MailMessage)
-            ->subject('Your Housing_4_Raajje sign-in code')
+            ->subject('Your '.config('app.name').' sign-in code')
             ->line("Your sign-in code is: {$this->code}")
             ->line("It expires in {$this->minutes} minutes.")
             ->line('If you didn\'t try to sign in, change your password.');
@@ -41,6 +41,6 @@ class OneTimeCodeNotification extends Notification
 
     public function toSms()
     {
-        return "Your Housing_4_Raajje verification code is {$this->code}. It expires in {$this->minutes} minutes.";
+        return 'Your '.config('app.name')." verification code is {$this->code}. It expires in {$this->minutes} minutes.";
     }
 }

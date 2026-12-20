@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application;
+use App\Models\Branch;
 use App\Models\Escalation;
 use App\Models\Lease;
 use App\Models\MaintenanceRequest;
-use App\Models\User;
 use App\Notifications\Notice;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -40,8 +40,7 @@ class EscalationController extends Controller
         $escalation->save();
 
         Notice::to(
-            User::whereHas('role', fn ($q) => $q->where('code', 'branch_manager'))
-                ->whereHas('staffProfile', fn ($q) => $q->where('branch_id', $this->branchId()))->get(),
+            Branch::findOrFail($this->branchId())->staff('branch_manager')->get(),
             'An issue was escalated to you',
             str($data['reason'])->limit(120),
             route('manager.escalations.index')

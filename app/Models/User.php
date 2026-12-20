@@ -178,6 +178,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(TrustedDevice::class);
     }
 
+    public function recordedPayments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'recorded_by_user_id');
+    }
+
     public function verifiedProperties(): HasMany
     {
         return $this->hasMany(Property::class, 'verified_by_user_id');

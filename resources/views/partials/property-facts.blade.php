@@ -13,3 +13,6 @@
     <dt>Branch</dt>
     <dd>{{ $property->branch->name }}</dd>
 </dl>
+@if ($property->description)
+    <p class="mt pre-line">{{ $property->description }}</p>
+@endif
