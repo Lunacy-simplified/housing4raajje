@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Refreshes;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +31,31 @@ class Lease extends Model
             'activated_at' => 'datetime',
             'terminated_at' => 'datetime',
         ];
+    }
+
+    /** Earliest month, from the first month up to this one, with no rent recorded. Null before the lease starts or when rent is up to date. */
+    public function rentDueMonth(): ?Carbon
+    {
+        if ($this->status !== 'active' || $this->start_date->isFuture()) {
+            return null;
+        }
+
+        $paid = $this->payments()->where('kind', 'rent')->pluck('period_month')->map->format('Y-m');
+        $last = min(now()->startOfMonth(), $this->end_date->copy()->startOfMonth());
+
+        for ($month = $this->start_date->copy()->startOfMonth(); $month <= $last; $month->addMonth()) {
+            if (! $paid->contains($month->format('Y-m'))) {
+                return $month;
+            }
+        }
+
+        return null;
+    }
+
+    /** Advance or deposit still to be paid, in MVR. */
+    public function advanceOwed(): float
+    {
+        return max(0, (float) $this->advance_amount - (float) $this->payments()->where('kind', 'advance')->sum('amount'));
     }
 
     public function application(): BelongsTo

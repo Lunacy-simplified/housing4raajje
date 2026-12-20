@@ -1,4 +1,4 @@
-{{-- Conversations. Owners and clients see their own; staff see every conversation in their branch. Receives $threads. --}}
+{{-- Conversations. Owners and clients see their own; staff see every conversation in their branch. Receives $threads and $unread (ids of conversations with news for the reader). --}}
 @extends('layouts.app')
 
 @section('title', 'Messages')
@@ -30,7 +30,12 @@
                     <tbody>
                         @forelse ($threads as $thread)
                             <tr>
-                                <td><b>{{ $thread->subject }}</b></td>
+                                <td>
+                                    <b>{{ $thread->subject }}</b>
+                                    @if ($unread->contains($thread->id))
+                                        <span class="badge badge-info">New</span>
+                                    @endif
+                                </td>
                                 <td class="text-mono">{{ $thread->property?->reference ?? '—' }}</td>
                                 <td>{{ $thread->createdBy->name }}</td>
                                 <td>{{ $thread->messages_count }}</td>

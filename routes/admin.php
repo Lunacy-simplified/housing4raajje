@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\LookupController;
 use App\Http\Controllers\Admin\PayoutController;
+use App\Http\Controllers\Admin\PersonController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\DashboardController;
@@ -28,6 +29,8 @@ Route::middleware(['auth', 'role:system_admin'])
         Route::patch('/settings/{setting}', [SettingController::class, 'update'])->name('settings.update');
 
         Route::get('/audit-log', [AuditLogController::class, 'index'])->name('audit.index');
+        Route::get('/people', [PersonController::class, 'index'])->name('people.index');
+        Route::patch('/people/{user}/status', [PersonController::class, 'status'])->name('people.status');
 
         Route::get('/staff', [StaffController::class, 'index'])
             ->name('staff.index');

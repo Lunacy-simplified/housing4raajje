@@ -6,6 +6,7 @@ use App\Models\Message;
 use App\Models\MessageThread;
 use App\Models\Property;
 use App\Notifications\Notice;
+use App\Support\WorkQueues;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -25,6 +26,7 @@ class MessageController extends Controller
                 fn ($q) => $q->where('branch_id', $this->branchId()),
                 fn ($q) => $q->whereHas('participants', fn ($q) => $q->where('users.id', $user->id))
             )->with('property', 'createdBy')->withCount('messages')->latest('updated_at')->paginate(20),
+            'unread' => WorkQueues::unreadThreads($user)->pluck('message_threads.id'),
         ]);
     }
 
@@ -96,6 +98,7 @@ class MessageController extends Controller
         $message->sender_user_id = $senderId;
         $message->save();
         $thread->touch();
+        $thread->participants()->updateExistingPivot($senderId, ['last_read_at' => now()]);   // your own message isn't news to you
 
         Notice::to(
             $thread->participants()->where('users.id', '!=', $senderId)->get(),
